@@ -17,13 +17,8 @@
     a.btn { display: inline-block; width: 140px; height: 48px; line-height: 48px;
             text-align: center; background: #eeeeee; color: #111111;
             text-decoration: none; }
-    /* Deliberate scroller. Its own content is wider than .wrap, so it
-       triggers the G1 measurement, and it computes overflow-x: auto, so
-       G1 skips it. .wide is still measured against it as parent and lands
-       in the scrollableParent bucket. Both are exclusions, not passes by
-       accident: remove the overflow-x and this fixture fails. */
-    .scroller { overflow-x: auto; background: #ffffff; }
-    .wide     { width: 1400px; background: #ffffff; }
+    .scroller   { overflow-x: auto; background: #ffffff; }
+    .wide       { width: 1400px; background: #ffffff; }
   </style>
 </head>
 <body>
