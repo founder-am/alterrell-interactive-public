@@ -6,7 +6,7 @@
  * font that arrives over the network is measuring the network: a slow or
  * failed fetch silently falls back to a system font and every width, line
  * count, and chars-per-line figure shifts. This vendors the exact font
- * files into _tools/fonts/ so check.js can serve them from disk and get
+ * files into site-checks-and-test-tools/fonts/ so check.js can serve them from disk and get
  * the same pixels every run, offline.
  *
  * Re-run only when a piece changes its font request:

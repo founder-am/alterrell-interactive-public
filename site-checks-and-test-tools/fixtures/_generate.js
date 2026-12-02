@@ -69,7 +69,7 @@ ${order}
 };
 
 // S1 (has-breadcrumb on body) and S2 (.ai-breadcrumb precedes .ai-nav) were
-// retired by AMA on 2026-08-11. See alterrell-hq/reference/NEVER-IMPLEMENT.md.
+// retired by AMA on 2026-08-11. See alterrell-hq/interactive-workbench-briefs-research-and-prototypes/ALTERRELL-INTERACTIVE-BIBLE.md (NEVER IMPLEMENT block).
 // The remaining ids are not renumbered.
 const STRUCTURE = {
   S3: { fail: { secondBar: true } },

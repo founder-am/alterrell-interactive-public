@@ -1,11 +1,11 @@
 // render-readout.mjs
 // Run from: ~/Documents/GitHub/alterrell-interactive-public
-//   node _tools/render-readout.mjs
+//   node site-checks-and-test-tools/render-readout.mjs
 //
 // Replaces screenshot review with numbers. Serves ./dist, loads the hub and
 // Concert Tax at 360 and 1280, and reports what a screenshot would have told
 // you: block heights, tab bar offset, headline wrap, journey cell size,
-// overflow, and the per-page FAIL breakdown from _tools/results.json.
+// overflow, and the per-page FAIL breakdown from site-checks-and-test-tools/results.json.
 // Read-only. Writes one report. Commits nothing.
 
 import { chromium } from 'playwright';
@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DIST = 'dist';
-const REPORT = '../alterrell-hq/reports/2026-08-13-render-readout.txt';
+const REPORT = '../alterrell-hq/session-reports-by-date/2026-08-13-render-readout.txt';
 
 // Concert Tax moved from /concert-tax/ to /pieces/concert-tax/ on 2026-08-13,
 // when the hand-written folder was archived and the piece became a content
@@ -146,7 +146,7 @@ server.close();
 // ---- checker results, per page ----
 let checker = null;
 try {
-  const raw = JSON.parse(fs.readFileSync('_tools/results.json', 'utf8'));
+  const raw = JSON.parse(fs.readFileSync('site-checks-and-test-tools/results.json', 'utf8'));
   checker = { total: raw.summary ? raw.summary.totalFailCells : null, rows: [] };
   for (const p of raw.pieces) {
     const cells = [];
@@ -200,7 +200,7 @@ for (const [name] of ROUTES) {
 }
 
 R += '\n\n================ CHECKER ================\n';
-if (checker.error) R += 'could not read _tools/results.json: ' + checker.error + '\n';
+if (checker.error) R += 'could not read site-checks-and-test-tools/results.json: ' + checker.error + '\n';
 else {
   R += 'total FAIL cells: ' + checker.total + '\n\n';
   for (const [p, cells] of checker.rows) {

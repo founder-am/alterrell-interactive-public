@@ -6,7 +6,7 @@
  * structure, duplication, and geometry rules against the live DOM.
  *
  * READ ONLY. This tool never writes to a piece file or to the stylesheet.
- * Its only writes are PNG screenshots under reports/shots/ and a JSON dump.
+ * Its only writes are PNG screenshots under session-reports-by-date/shots/ and a JSON dump.
  *
  *   node check.js [--json <path>] [--no-shots]
  */
@@ -36,7 +36,7 @@ let SERVE_ROOT = REPO;
 // Screenshots are binaries and never belong in the public piece repo.
 // They live in alterrell-hq, the sibling checkout. Override with --shots.
 const HQ = path.resolve(REPO, '..', 'alterrell-hq');
-const DEFAULT_SHOTS_DIR = path.join(HQ, 'reports', 'shots');
+const DEFAULT_SHOTS_DIR = path.join(HQ, 'session-reports-by-date', 'shots');
 // Pinned browser build. Geometry, line breaking, and contrast are only
 // comparable across runs of the same engine build, so a mismatch is
 // reported loudly rather than silently absorbed.
@@ -72,7 +72,7 @@ function argValue(flag) {
  * 1. Discovery
  * ------------------------------------------------------------------ */
 
-const EXCLUDED_DIRS = new Set(['node_modules', '.git', '_tools', 'old']);
+const EXCLUDED_DIRS = new Set(['node_modules', '.git', '_tools', 'site-checks-and-test-tools', 'old']);
 
 /* Two classes of built page.
  *
@@ -342,7 +342,7 @@ function collect(TOL) {
 
   /* No breadcrumb measurement. S1 (has-breadcrumb on body) and S2
    * (.ai-breadcrumb precedes .ai-nav) were retired by AMA on 2026-08-11 and
-   * are recorded in alterrell-hq/reference/NEVER-IMPLEMENT.md. The breadcrumb
+   * are recorded in alterrell-hq/interactive-workbench-briefs-research-and-prototypes/ALTERRELL-INTERACTIVE-BIBLE.md (NEVER IMPLEMENT block). The breadcrumb
    * is gone from every surface, so a rule that asserts its presence measures
    * the rule, not the page. Nothing here reads .ai-breadcrumb. */
 
@@ -704,7 +704,7 @@ function evalStructure(d, relPath, rootDir) {
 
   /* S1 and S2 are retired, not renumbered. The remaining structure rules keep
    * the ids they have always had so a historical report still reads straight.
-   * See alterrell-hq/reference/NEVER-IMPLEMENT.md. */
+   * See alterrell-hq/interactive-workbench-briefs-research-and-prototypes/ALTERRELL-INTERACTIVE-BIBLE.md (NEVER IMPLEMENT block). */
 
   // Scoped: exactly one primary tab bar. Carousel dot strips are excluded.
   const oos = s.scope.outOfScope.length;

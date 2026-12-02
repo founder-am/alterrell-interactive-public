@@ -28,7 +28,7 @@ const { execFileSync } = require('child_process');
 const TOOLS = __dirname;
 const FIXTURES = path.join(TOOLS, 'fixtures');
 // S1 and S2 were retired by AMA on 2026-08-11 and are recorded in
-// alterrell-hq/reference/NEVER-IMPLEMENT.md. The remaining ids keep the
+// alterrell-hq/interactive-workbench-briefs-research-and-prototypes/ALTERRELL-INTERACTIVE-BIBLE.md (NEVER IMPLEMENT block). The remaining ids keep the
 // numbers they have always had; nothing is renumbered.
 const STRUCTURE = ['S3','S4','S5','S6','S7','S8','S9','S10','S11'];
 const GEOMETRY = ['G1','G2','G3','G4','G7'];

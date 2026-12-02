@@ -6,10 +6,10 @@
 // named deviations, and prints the replacement layer to stdout plus a count of
 // what it changed to stderr. Writes nothing.
 //
-//   node _tools/gen-tuned-layer-2026-08-13.mjs > /tmp/layer.css
+//   node site-checks-and-test-tools/gen-tuned-layer-2026-08-13.mjs > /tmp/layer.css
 //
 // The deviations are argued in full in
-// ../alterrell-hq/reports/2026-08-13-hub-rewrite.md.
+// ../alterrell-hq/session-reports-by-date/2026-08-13-hub-rewrite.md.
 
 import { execSync } from 'node:child_process';
 

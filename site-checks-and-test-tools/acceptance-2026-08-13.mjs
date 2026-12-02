@@ -1,6 +1,6 @@
 // verify.mjs — the acceptance list for the 2026-08-13 hub rewrite.
 // Every line reads PASS, FAIL or NOT RUN with the measured value and the file
-// it came from. Read-only. Serves ./dist the same way _tools/render-readout.mjs
+// it came from. Read-only. Serves ./dist the same way site-checks-and-test-tools/render-readout.mjs
 // does, so the numbers are comparable.
 
 import { chromium } from 'playwright';
@@ -333,5 +333,5 @@ const failed = gates.filter((r) => r.verdict !== 'PASS');
 text += `\nGATES (1-13, 16): ${gates.length + 1} lines, ${failed.length} FAIL\n`;
 if (failed.length) text += 'FAILING: ' + failed.map((r) => r.n).join(', ') + '\n';
 console.log(text);
-fs.mkdirSync('../alterrell-hq/reports', { recursive: true });
-fs.writeFileSync('../alterrell-hq/reports/2026-08-13-hub-rewrite-acceptance.txt', text);
+fs.mkdirSync('../alterrell-hq/session-reports-by-date', { recursive: true });
+fs.writeFileSync('../alterrell-hq/session-reports-by-date/2026-08-13-hub-rewrite-acceptance.txt', text);

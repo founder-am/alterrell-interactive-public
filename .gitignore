@@ -1,13 +1,6 @@
 
-_data/**/*.csv
-_data/**/*.txt
-_data/naming/*.csv
-_data/naming/**/*.csv
-_data/naming/raw/
-_tools/node_modules/
-_tools/scratch/ANSWER-KEY.txt
-!_data/**/*.html
-!_data/**/*.md
+site-checks-and-test-tools/node_modules/
+site-checks-and-test-tools/results.json
 ._*
 .AppleDouble
 .astro/
@@ -23,11 +16,9 @@ _tools/scratch/ANSWER-KEY.txt
 *.swo
 *.swp
 **/.DS_Store
-# Checker screenshots live in alterrell-hq/reports/shots/, never here
+# Checker screenshots live in alterrell-hq/session-reports-by-date/shots/, never here
 # Editor files
 # Instrument tooling
-# Keep markdown and HTML in _data tracked
-# Large data files (raw SSA data, CSVs)
 # Local environment
 # Local-only scratch projects (not part of this site)
 # macOS
@@ -41,3 +32,8 @@ reports/shots/
 
 # Decoy guard: the only LEDGER is alterrell-hq/LEDGER.md, sweep gate G13
 LEDGER.md
+
+# Working files (briefs, fact packs, research, prototypes) live in private
+# alterrell-hq/interactive-workbench-briefs-research-and-prototypes/, never here. This repo is public.
+/_data/
+/_workbench/

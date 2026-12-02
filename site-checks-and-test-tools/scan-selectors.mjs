@@ -1,10 +1,10 @@
 // scan-selectors.mjs
 // Run from: ~/Documents/GitHub/alterrell-interactive-public
-//   node _tools/scan-selectors.mjs
+//   node site-checks-and-test-tools/scan-selectors.mjs
 //
 // Serves ./dist on a free port, probes every selector on the rendered hub and
 // piece, measures the font gap, lists classes not in the v3 control list,
-// writes ../alterrell-hq/reports/2026-08-13-selector-scan.txt, appends one
+// writes ../alterrell-hq/session-reports-by-date/2026-08-13-selector-scan.txt, appends one
 // LEDGER line, then exits. No background jobs, nothing left running.
 
 import { chromium } from 'playwright';
@@ -15,7 +15,7 @@ import path from 'node:path';
 // ---------------------------------------------------------------- config
 
 const DIST = 'dist';
-const REPORT = '../alterrell-hq/reports/2026-08-13-selector-scan.txt';
+const REPORT = '../alterrell-hq/session-reports-by-date/2026-08-13-selector-scan.txt';
 const LEDGER = '../alterrell-hq/LEDGER.md';
 
 const SEL = [
