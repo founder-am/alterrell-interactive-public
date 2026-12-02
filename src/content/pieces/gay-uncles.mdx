@@ -4,7 +4,7 @@ description: "What the data says about where bigger Black gay men are loved."
 status: live
 category: culture
 format: interactive
-publishDate: 2026-04-27
+publishDate: 2026-12-01
 stakes: "Community"
 hero:
   headline: "Advice From Your Thick Gay Uncles"
@@ -18,8 +18,6 @@ tabs:
     label: My Story
   - id: tab-map
     label: The Map
-  - id: tab-data
-    label: The Data
   - id: tab-hold-ground
     label: Hold Your Ground
   - id: tab-supporting-us
@@ -33,51 +31,25 @@ tabs:
 import TabSection from '../../components/TabSection.astro';
 
 {/*
-  REBUILT 2026-09-16 (AMA ruled 09-15). This file replaces the 2026-08-13 port,
-  which dropped every chart, every bar row and every figure on its way from the
-  archive into .mdx. Per the copy-of-record rule written into
-  ALTERRELL-INTERACTIVE-BIBLE.md in the same session: when a rendering loses
-  content, the rendering is the defect. Nothing here was re-supplied by AMA.
-
-  Structure, charts and cards, from:
-    _archive/legacy-2026-08-13/gay-uncles/index.new.html
-  Body prose, from the copy of record:
-    _data/pieces/GAY-UNCLES-COPY.md  (2026-07-27, "AMA, verbatim")
-  Hold Your Ground card slots HG-1..HG-5, from:
-    _data/archive/gay-uncles-draft-2026-07.html  (slot ids and card/body split)
-
-  Restored from the archive, all verified against it before writing:
-    3 charts, 24 bar rows   M-1 poll by city (10), W-1 BMI gap (7),
-                            W-2 Black median income (7)
-    11 cards                O-1, O-2, M-1a/b/c, M-2, M-3, W-1a/b, W-2a/b
-    6 compare cells         O-2 706k/194k, M-2 706k/194k, M-3 77%/47%
-
-  The archive splits M-1 across three cards and W-1/W-2 across two each, because
-  CARD-06 caps a Shell B card at 4 bar rows. There is no card here and no cap, so
-  each chart is one table carrying all of its own rows. No row was dropped and no
-  row was added. Every bar width is the archive's own data-fill value, carried
-  verbatim rather than recomputed.
-
-  Carousel markup is not used: ruled out of the pieces 2026-08-11. Every class in
-  this file resolves to src/styles/alterrell-interactive.css. No new CSS.
-
-  AMA ruled 2026-10-29: the two bracketed placeholders in The Data prose, and
-  the sentence fragment between them, are cut, in the copy of record and here.
-
-  O-2 and W-2 editorial lines: drafted by Claude 2026-09-16 under the 09-15
-  Interactive voice ruling, accepted as written by AMA 2026-10-29 after a fact
-  check against this page's own charts. DRAFT: labels removed.
+  Rebuilt 2026-12-01 from the copy of record, _data/pieces/GAY-UNCLES-COPY.md
+  (AMA's 12-01 copy edit, ported verbatim). D-113: 7 tabs, The Data merged into
+  The Map, MS-1 and MS-2 stat cards, MS-3 set in .ai-h3 with its stamp under it,
+  W-2 from EPI (ACS 2023 1-year, S1903, principal cities), published 2026-12-01.
+  Chart titles use " · " in place of the em dash (AMA ruled 12-01-26). Bracketed
+  notes in the copy of record never render. Bar widths are (value / max) x 90 per
+  CHART-01. Every class resolves to src/styles/alterrell-interactive.css; no new
+  CSS. The 2026-09-16 rebuild this replaces is in git history at 789c6ea.
 */}
 
 <TabSection id="tab-overview" active>
 
-<h2 class="ai-h2">Same body. Different experiences of desire.</h2>
+<h2 class="ai-h2">My Body Was An A/B Test for Attraction</h2>
 
 <div class="ai-metrics">
   <div class="ai-metric">
     <div class="ai-metric-num ai-metric-num--teal">~100</div>
-    <div class="ai-metric-label"><strong>Where people found their person.</strong> ~100 people told us where they found their person, 25+ cities represented.</div>
-    <div class="ai-metric-sub">Overview · O-1 — TikTok @alterrell · May 2026</div>
+    <div class="ai-metric-label">answers from about 85 bigger guys · 25+ cities</div>
+    <div class="ai-metric-sub">Overview · O-1 — My TikTok · April 2026</div>
   </div>
 </div>
 
@@ -95,27 +67,22 @@ import TabSection from '../../components/TabSection.astro';
 </div>
 
 <div class="ai-callout">
-  <p>The bigger room is not the warmer one. More of us in a city is not the same as more of us being wanted in it.</p>
+  <p>Cities with the largest number of gay men or even Black people do not tell us the entire story of desire for bigger bodied Black men.</p>
 </div>
-
 
 <div class="ai-body">
-  <p>Whenever I start talking about market value and product-market fit as it relates to dating, people think I'm being ridiculous or worse: overthinking it. I'm going to tell you why they're wrong and why this matters for larger bodied Black gay men seeking romantic partnership.</p>
-  <p>When friends share dating stories and updates, I don't hear many of them ask what could be a sensitive question nor does the topic come up unless I'm discussing it with my other larger bodied friends. And I'm almost always the one to lead that discussion because I'm appalled at how much differently I experience desire now that I'm a larger frame compared to when I was more lean and "fit."</p>
-  <p>I'd like to take these two ideas together to have a real discussion about body size and dating. Before I get there, I'll tell you that when I was "fit" and more closely matched to conventional gay body standards, I experienced different assignments of my value in different cities. Same body, but different experiences of desire.</p>
-  <p>Some friends might say "dating is hard for everyone" and "it's really a big city problem." Most of what I hear from thinner, conventionally built men assumes a greater tolerance than many larger men have experienced. And if you want to partner with another Black man, there are realities that get ignored. Just because your friends think you're beautiful and desirable, does not mean that their behavior or social norms are not still fatphobic.</p>
+  <p>I’ve noticed a strange silence when it comes to dating as a bigger bodied person. Most of my friends are built conventionally, and many aspire for gym-built bodies for themselves and their partners. When exchanging dating stories or providing life updates, there’s not much space given to the challenges I face.</p>
+  <p>Or there's a well-intentioned dismissal that “it’s just a numbers game” which overlooks the structural differences of dating as a bigger bodied person. I know, because it is the same thing that happens when I talk to non-Black friends about how challenging it can be to date in places like Boston or the San Francisco Bay Area. You notice these things when you are not the dating default. Even my Black friends, who are not the dating default in most instances, still fail to see the ways fatphobia is embedded within dating culture.</p>
+  <p>I have found more solidarity talking to bigger bodied straight Black women, Black men who exclusively date other Black men, and Black people with family members with larger builds. In my educational and professional circles, I suspect bodies are markers of class, status, and unfortunately morality, worth, and virtue. I decided to ask the audience on TikTok to help me understand beyond my own experience. In my 20s, I comfortably shopped in the standard sized section of the store before I moved to the bigger section in my 30s.</p>
+  <p>The point of this research document:</p>
 </div>
 
-<h3 class="ai-h3">Start with the questions</h3>
-
 <ul class="ai-body">
-  <li>How many Black gay couples do we see of non-matching: body sizes or degree of "masculinity"? Black gay men might not date their appearance twins as white gay men do, but there are other aspects that seem to be very similarly matched.</li>
-  <li>Within your friend group, how many people have hooked up with, shared their excitement to go on a date with, or liked a social media post of someone that is a larger build? I do not mean the out of shape football player build or when muscle men call themselves "fat." I mean someone who actually has to shop plus sized and big &amp; tall.</li>
-  <li>Have you ever dated a larger bodied person? Yes, we all have preferences. I am making the point that in a community with preferences, it should be no shock that larger bodied men will have a different dating experience.</li>
+  <li>Equip bigger bodied gay men with data to validate what they have experienced and to counter narratives that overlook their lived experience</li>
+  <li>Raise questions for the default body type so that you can better support your bigger bodied friends and to better identify fatphobia</li>
 </ul>
 
 <div class="ai-body">
-  <p>I published this as data for you to refer back to when people second guess what you've experienced. I also wanted to provide reassurance that there are places where larger bodied Black gay men can find love as well as tips for "chasers" and other fans of larger Black men.</p>
   <p>We deserve to be publicly loved on and shown as partners, and not only enjoyed privately.</p>
 </div>
 
@@ -123,25 +90,46 @@ import TabSection from '../../components/TabSection.astro';
 
 <TabSection id="tab-my-story">
 
-<h2 class="ai-h2">The problem was Boston.</h2>
+<h2 class="ai-h2">Boston was my reverse “aha” moment!</h2>
 
 <div class="ai-body">
-  <p>I wrote this as an actual uncle of four, but also a gay elder. I think being this close to 40 makes me an "unc."</p>
-  <p>I came of age during the Craigslist, BGC Live, Adam4Adam, and Manhunt era. Grindr and hookup apps did not exist until I was about 24. I had already graduated college and learned about racial preferences from the back-and-forth over email where the same games of headless pictures, unclear racial categorization, and gauges for masculinity existed.</p>
-  <p>As apps became more prevalent, the "no fats, no fems, no blacks, no asians" era was my entire 20s. In my 30s, I noticed a shift as my frame became larger. My experience was not universally the same. I started to get more attention online and when traveling if I visited specific cities, but some cities were a complete bust. I've lived in Boston/Cambridge, New York City, Oakland/San Francisco, Chicago, and London while also traveling extensively across 35+ countries and 70+ cities within the US and abroad. I've had men want to take me home from the club abroad, and be ignored. I've had the experience of feeling like a 2 in Boston only to be told how hot I am when I spent summers in college in NYC and Chicago, returning each time to the place where I was not desired.</p>
-  <p>Before we think about age or times changing as the variable to consider, I've lived the A/B test. In college, I'd be overlooked and ignored largely on most apps and at clubs. I considered myself less attractive and felt like I was a 2 on the 10-point scale. Then my rising junior summer, I went to NYC where I was heaped with praise in person and on hookup apps. But back to Boston for junior year and ignored again. The next summer, I went to Chicago where I was told how hot I was repeatedly and sleeping with men I had thought were out of my league. And then back again for my senior year only to realize the problem was Boston.</p>
-  <p>My "market value" in the city where I went to college was lower than other places even though my (inherent) value to myself was the same. I saw the same effect for my Black gay friends when I returned to Boston and they were not being ignored. As someone who has traveled a ton and studied psychology/sociology, I know these are not dynamics that exist equally in every city.</p>
-  <p>Our value is not dictated by how attractive others find us, but there are feelings of rejection, being invisible, or loneliness that can impact us because of fatphobia and other factors.</p>
+  <p>I went to college in Boston. If you’re from there or have ever lived there, that should be a clear indication of where this goes next. Boston is a well-regarded city in New England, an area awash with elite colleges and life-long liberals. Yet, the area is severely lacking in racial diversity which also spills over into dating dynamics and practices.</p>
+  <p>I came of age before most apps existed. I didn’t have Grindr or Uber. We had Craigslist, BGC Live, Adam4Adam, and Manhunt. Back then, we sent emails back and forth the way we’d text these days. The games that were played of not sending pictures and long, drawn out conversations were the same but in a different form. Catfishing was even more common and the perceived risk of being seen meeting up with another man was very high.</p>
+  <p>I had some luck in Boston, but rarely were my options ones I’d brag about to others. It would be when I eventually spent internship summers in New York City, Washington DC, and Chicago that I realized I was actually desirable. I had gotten accustomed to saying “hey you know I’m Black right?” in email exchanges that started with torso pics after being rejected when I later sent a face pic.</p>
+  <p>My rising sophomore summer, I hooked up with men way more attractive than I thought possible. Was it because I was a fresh face, the men in DC were just into me or something else? I returned to Boston where I was overlooked across most of the hookup websites. My rising junior summer in NYC, I was confronted by several men who told me they knew that I was Black and I didn’t need to hedge. Was I being desired openly while Black? I returned for my junior year, facing the same wall of silence when it came to finding men who thought I was desirable. My rising senior summer was spent in Chicago. And that is when it finally clicked for me: I was attractive. Three instances of being told I’m attractive in three different cities, where Boston was the main control. It was not me, but the city in which I lived that was dictating the perception of my desirability.</p>
+  <p>Geo-location hookup apps did not arrive on smartphones until I was 24. By then, I had already internalized the rules of desire. Or so I thought. As apps became more prevalent, you would see the "no fats, no fems, no blacks, no asians" era unabashedly on most profiles in the early 2010s. I was not fat, so I was sometimes considered an exception. I did not have the racial wherewithal and awareness of my own agency in what felt like an incredibly small pool of options.</p>
+  <p>In the lead up to the 2020s, hookup app profiles featured less explicitly racist and fatphobic warnings. At the same time, my frame shifted from lean and athletic to what white men would consider out of shape or fat, but that Black men would consider thick. Now in my 30s, I had traveled internationally, experiencing much more body inclusivity outside of the US and in Black cities like Atlanta. It was becoming clearer to me that race and cities were intersecting in ways that dictated how desired I was by others.</p>
+</div>
+
+<div class="ai-metrics">
+  <div class="ai-metric">
+    <div class="ai-metric-num ai-metric-num--ink">My 20s</div>
+    <div class="ai-metric-label">lean and athletic · standard sizes</div>
+    <div class="ai-metric-sub">My Story · MS-1</div>
+  </div>
+  <div class="ai-metric">
+    <div class="ai-metric-num ai-metric-num--ink">My 30s</div>
+    <div class="ai-metric-label">thick · the bigger section · more body inclusivity abroad and in Atlanta</div>
+    <div class="ai-metric-sub">My Story · MS-2</div>
+  </div>
+</div>
+
+<h3 class="ai-h3">I was the same person, but the city in which I lived dictated the perception of my desirability and how people engaged me.</h3>
+<p class="ai-stamp">My Story · MS-3</p>
+<div class="ai-spacer-sm" aria-hidden="true"></div>
+
+<div class="ai-body">
+  <p>In looking at my own experience, I had several questions and hypotheses to test. In order to do so, I needed to look beyond my own story. So I asked on TikTok: if you’re a bigger bodied Black man into other Black men, in which city did you find your partner?</p>
 </div>
 
 </TabSection>
 
 <TabSection id="tab-map">
 
-<h2 class="ai-h2">The largest gay population didn't win.</h2>
+<h2 class="ai-h2">Well, how random and probabilistic is desire?</h2>
 
 <div class="ai-chart-wrap">
-  <p class="ai-chart-title">The Map · M-1 — Poll responses by city. 10 cities shown, 15+ more in the full tally.</p>
+  <p class="ai-chart-title">The Map · M-1 · Poll responses by city. 10 cities shown, 15+ more in the full tally.</p>
   <table class="ai-table">
     <thead>
       <tr><th>City</th><th><span class="sr-only">Share of the top count</span></th><th class="ai-num">Responses</th></tr>
@@ -161,9 +149,11 @@ import TabSection from '../../components/TabSection.astro';
   </table>
 </div>
 
-<p class="ai-stamp">TikTok @alterrell · May 2026 · Not a representative sample · 15+ additional cities in the full tally</p>
+<p class="ai-stamp">My TikTok · April 2026 · 15+ additional cities in the full tally</p>
 
-<h3 class="ai-h3">Gay population, by the numbers</h3>
+<div class="ai-spacer-md" aria-hidden="true"></div>
+
+<h3 class="ai-h3">Gay population breakdown</h3>
 
 <div class="ai-metrics">
   <div class="ai-metric">
@@ -182,7 +172,9 @@ import TabSection from '../../components/TabSection.astro';
   <p>NYC is 3.6x larger. NYC got fewer responses.</p>
 </div>
 
-<h3 class="ai-h3">Black population, by the numbers</h3>
+<div class="ai-spacer-md" aria-hidden="true"></div>
+
+<h3 class="ai-h3">Black population breakdown</h3>
 
 <div class="ai-metrics">
   <div class="ai-metric">
@@ -202,28 +194,14 @@ import TabSection from '../../components/TabSection.astro';
 </div>
 
 <div class="ai-body">
-  <p>As the social scientist that I am, I ran a poll on TikTok. I asked: if you're a bigger black man and you dated other black men, what city did you find a partner in?</p>
-  <p>I received about 100 responses that spanned 25 cities or so. Although the top cities may not shock you, there are a few important notes to consider.</p>
+  <p>At my core, I am a social scientist: a lover of all things psychology, sociology and cultural anthropology. From working at a research lab all four years of college and learning statistical methods as part of my bachelor’s degree, I put out the equivalent of a survey with fairly tight constraints. I asked: if you’re a bigger bodied Black man into other Black men, in which city did you find your partner?</p>
+  <p>I received about 100 answers from about 85 men across 25+ cities. Although the top cities may not surprise you, there are a few considerations to keep in mind.</p>
+  <p>If this were just a numbers game, NYC would lead for its gay population, or Detroit for its Black population. Atlanta led instead.</p>
+  <p>There are multiple factors that might explain the data. In the next section we look at what some of those considerations might be. It could be easy to infer that Atlanta comes out on top because it is the Black gay Mecca, but there are elements of what makes a city a magnet for groups and what underlying infrastructure enables (or inhibits) certain aspects of desire.</p>
 </div>
-
-<ul class="ai-body">
-  <li>The largest city where numbers ought to be in a larger bodied, Black gay man's favor was not the highest count</li>
-  <li>The highest percent Black city was also not the highest count of votes</li>
-  <li>The highest percent gay city was also not the highest count of votes</li>
-</ul>
-
-<div class="ai-body">
-  <p>Instead, there's an interaction of multiple factors to consider. And before we come to simple conclusions like Atlanta is the Black gay Mecca, we should unpack what makes each city's culture and norms what they are. Oakland is not San Francisco, the same as New York is not New Jersey. The same as the suburbs of Chicago are not Chicago and Houston is not Austin.</p>
-</div>
-
-</TabSection>
-
-<TabSection id="tab-data">
-
-<h2 class="ai-h2">Desire is not random.</h2>
 
 <div class="ai-chart-wrap">
-  <p class="ai-chart-title">The Data · W-1 — Black-white BMI gap, by state. Percentage-point difference.</p>
+  <p class="ai-chart-title">The Map · W-1 · Black-white gap in obesity rate (BMI 30+), by state. Percentage points.</p>
   <table class="ai-table">
     <thead>
       <tr><th>State</th><th><span class="sr-only">Share of the widest gap</span></th><th class="ai-num">Gap</th></tr>
@@ -243,36 +221,41 @@ import TabSection from '../../components/TabSection.astro';
 <p class="ai-stamp">CDC BRFSS 2022–2024 · self-reported BMI ≥30, state-level</p>
 
 <div class="ai-chart-wrap">
-  <p class="ai-chart-title">The Data · W-2 — Black median household income. US median shown in place.</p>
+  <p class="ai-chart-title">The Map · W-2 · Black median household income. US median shown in place.</p>
   <table class="ai-table">
     <thead>
       <tr><th>City</th><th><span class="sr-only">Share of the highest</span></th><th class="ai-num">Median</th></tr>
     </thead>
     <tbody>
-      <tr><td>NYC</td><td><div class="ai-bar-wrap"><div class="ai-bar" style="width:90.0%"></div></div></td><td class="ai-num">$60.7k</td></tr>
-      <tr><td>DC</td><td><div class="ai-bar-wrap"><div class="ai-bar" style="width:89.1%"></div></div></td><td class="ai-num">$60.1k</td></tr>
-      <tr><td>Los Angeles</td><td><div class="ai-bar-wrap"><div class="ai-bar" style="width:78.1%"></div></div></td><td class="ai-num">$52.6k</td></tr>
-      <tr><td>US median</td><td><div class="ai-bar-wrap"><div class="ai-bar" style="width:79.3%"></div></div></td><td class="ai-num">$53.4k</td></tr>
-      <tr><td>Atlanta</td><td><div class="ai-bar-wrap"><div class="ai-bar" style="width:71.2%"></div></div></td><td class="ai-num">$47.9k</td></tr>
-      <tr><td>Houston</td><td><div class="ai-bar-wrap"><div class="ai-bar" style="width:68.6%"></div></div></td><td class="ai-num">$46.2k</td></tr>
-      <tr><td>Chicago</td><td><div class="ai-bar-wrap"><div class="ai-bar" style="width:64.9%"></div></div></td><td class="ai-num">$43.7k</td></tr>
+      <tr><td>DC</td><td><div class="ai-bar-wrap"><div class="ai-bar" style="width:90.0%"></div></div></td><td class="ai-num">$60,446</td></tr>
+      <tr><td>NYC</td><td><div class="ai-bar-wrap"><div class="ai-bar" style="width:88.3%"></div></div></td><td class="ai-num">$59,333</td></tr>
+      <tr><td>US median</td><td><div class="ai-bar-wrap"><div class="ai-bar" style="width:80.3%"></div></div></td><td class="ai-num">$53,927</td></tr>
+      <tr><td>Atlanta</td><td><div class="ai-bar-wrap"><div class="ai-bar" style="width:80.3%"></div></div></td><td class="ai-num">$53,903</td></tr>
+      <tr><td>Los Angeles</td><td><div class="ai-bar-wrap"><div class="ai-bar" style="width:80.1%"></div></div></td><td class="ai-num">$53,786</td></tr>
+      <tr><td>Houston</td><td><div class="ai-bar-wrap"><div class="ai-bar" style="width:68.2%"></div></div></td><td class="ai-num">$45,781</td></tr>
+      <tr><td>Chicago</td><td><div class="ai-bar-wrap"><div class="ai-bar" style="width:67.8%"></div></div></td><td class="ai-num">$45,549</td></tr>
     </tbody>
   </table>
 </div>
 
-<div class="ai-callout">
-  <p>Two of these cities sit above the national line and still read as cold rooms. Income buys a gym membership; it does not buy you a welcome.</p>
-</div>
-
-<p class="ai-stamp">Source: U.S. Census Bureau, ACS 2019–2023 5-Year Estimates via Neilsberg Research, 2023 inflation-adjusted dollars.</p>
+<p class="ai-stamp">Source: Economic Policy Institute, from U.S. Census Bureau 2023 American Community Survey 1-Year Estimates (Table S1903), principal-city figures, 2023 inflation-adjusted dollars.</p>
 
 <div class="ai-body">
-  <p>My hypothesis is that income, body norms, and class is what leads to the results shown. I am open to alternative hypotheses if you want to leave a comment on the Substack version of this piece.</p>
-  <p>In the South and Midwest, I assumed that larger body sizes were more common. The next layer of my theory is that white desirability often sets the trend for what is deemed acceptable. In places like NYC and LA, the white men with the most money are often built like swimmers and baseball players. In NYC, I have not met many men who could have played football that work in private equity or finance or management consulting. I have seen Big Bubbas (white, thick men) in the South and Midwest who occupy the highest earning jobs. My thinking is that those men are deemed most prized, and their build is a compass or blueprint for what is deemed high or low worth.</p>
-  <p>One might argue that higher income means greater access to gyms and more pressure to be "fit." Both NYC and DC are above the national Black median income, but we see a different spread of the data. DC seems a larger body size delta between Black and white BMI while NYC sees a smaller gap.</p>
-  <p>I've been struck by the few thick bodies I see among my Black American, Caribbean, and West African classmates and colleagues here in NYC. Until you factor in class and income. Back in each of our respective homelands, we see many more partnerships for larger and thicker bodied Black people. But you add in hyper capitalism and a desire for thinness in some cities more than others, and you see a spread that has Chicago and Houston below the national Black median for income.</p>
-  <p>I also believe we can pinpoint some of the trend we see to places where there is a Black middle class. Places where you can see a diversity of body types in professional roles, excelling and building their families. PG County, Chicago, and Atlanta are notable places with a prominent Black middle class that is quite absent in some of the cities that ranked lower on the list.</p>
-  <p>I believe where Black people (gay or straight) can imagine themselves financially thriving is where we see Black love that is not clipped by capitalism in the same way as places where there is no Black middle class. Desire is not random, but it does seem to follow the money.</p>
+  <p>My hypothesis is that income, body norms, and class explain the responses. I am open to alternative hypotheses if you want to leave a comment on the Substack version of this piece.</p>
+  <p>My theory is that white desirability often sets the trend for what is deemed acceptable, trickling down from the default to everyone else. My thinking is that common patterns in physique and build are a gauge for what is deemed high or low worth.</p>
+</div>
+
+<ul class="ai-body">
+  <li>In places like NYC and LA, the white men with the most money are often built like swimmers and baseball players, leaner builds. In NYC, I have not met many men with the bulk of former football players who work in private equity or finance or management consulting.</li>
+  <li>In the South and Midwest, I assumed that larger body sizes were more common. I have seen “Big Bubbas” (white, thick men) in the South and Midwest who occupy the highest earning jobs.</li>
+</ul>
+
+<div class="ai-body">
+  <p>One might argue that higher income means greater access to gyms or more pressure to be "fit." Both NYC and DC are above the national Black median income, and NYC has about 3.4 times as many LGBT adults as the DC metro, yet both got 10 answers. Neither income nor size explains that. My interpretation is that DC has a larger Black-white gap in body size than New York. In NYC the gap is smaller, which may mean Black and white body norms overlap more there.</p>
+  <p>When I look at my elite educated classmates and colleagues, I rarely see thicker Black bodies. The only bigger bodies I see with any regularity are in working class areas. And in terms of desire, I experience more engagement from men who are directly from a Caribbean island, the African continent, or with a recent connection to the Black American South. It is an odd deviation from what I believe we see in our respective homelands. There, I’ve seen many more partnerships for larger and thicker bodied Black people to each other or with at least one half of the pair.</p>
+  <p>I would argue the hyper capitalism of places like NYC or the industry of beauty that underpins LA’s entertainment industry are what directly impact desire. In these places, thinness is a marker of alignment to each city’s ethos and value matrix. Chicago and Houston are relatively poorer cities. The responses being much higher for where bigger bodied Black men found love strengthen my argument.</p>
+  <p>I would further refine this argument by introducing class as a layer on top of race and income. From what I can see, I think where bigger bodied Black gay men find love is actually most closely related to where there is a Black middle class. In places like PG County, Chicago, and Atlanta, you can see a diversity of body types in professional roles, excelling, and building their families.</p>
+  <p>Money alone does not explain the map. NYC and DC have the highest Black median incomes on the chart, and both tied for fourth in answers. What Atlanta, Chicago, and PG County share is a stable Black middle class, where Black success is not measured against white standards, bodies included. Desire is not random or just probabilistic. It follows a certain kind of money: the kind that lets Black people define thriving for themselves.</p>
 </div>
 
 </TabSection>
@@ -287,13 +270,13 @@ import TabSection from '../../components/TabSection.astro';
 
 <div class="ai-callout">
   <p class="ai-stamp">Hold Your Ground · HG-1</p>
-  <p><strong>I implore you not to read the rankings as the place of where you should move.</strong> Instead, view it as places to visit and try out a PRIDE event or low-key weekend.</p>
+  <p><strong>I implore you: do not read the rankings as places you should move to.</strong> Instead, view it as places to visit and try out a PRIDE event or low-key weekend.</p>
 </div>
 
 <ul class="ai-body">
-  <li>You should go test out how that city shows you love and if it's more than what you get in your home location.</li>
-  <li>Apps can be alluring to test here, but people tend to gravitate towards who is new especially on a grid where you see the same faces.</li>
-  <li>Go out in person and see how many heads turn, if people are nicer to you from the door person to the waiter to others.</li>
+  <li>You should go test out how that city shows you love and if it's more than what you get in your home city.</li>
+  <li>Apps can be alluring to test here, but people tend to gravitate towards who is new especially on a grid where you see the same faces. Keep that in mind.</li>
+  <li>Go out in person and see how many heads turn. Notice if people are nicer to you from the door person to the waiter to others.</li>
 </ul>
 
 <div class="ai-callout">
@@ -302,17 +285,17 @@ import TabSection from '../../components/TabSection.astro';
 </div>
 
 <ul class="ai-body">
-  <li>If it makes sense for you to downsize, do it for you. Take that however you want it to mean. I say that without judgement. Your body, your decisions.</li>
-  <li>Getting more "fit" and muscular may come with its own challenges. You may even start to second guess if you're now being liked for you or for your exterior.</li>
+  <li>If it makes sense for you to downsize your body (or weight), do it for you. Take that however you want it to mean. I say that without judgement. Your body, your decisions.</li>
+  <li>Getting more "fit" and muscular may come with its own challenges. You may even start to second guess if you're now being liked for you. Or for your new body and what value that signals or offers to other people.</li>
 </ul>
 
 <div class="ai-callout">
   <p class="ai-stamp">Hold Your Ground · HG-3</p>
-  <p><strong>You're not screwed if your city was not in the top ranking.</strong></p>
+  <p><strong>You're not screwed if your city was not in the top rankings.</strong></p>
 </div>
 
 <ul class="ai-body">
-  <li>The poll I conducted was open to whoever saw it. It had 100 people. In an ideal world, I could ask people to put their BMI and way they identify into a survey and read out more data to you.</li>
+  <li>The poll I conducted was open to whoever saw it. About 85 men answered, naming about 100 cities. In an ideal world, I could ask people to put their BMI and the way they identify into a survey and read out more data to you.</li>
   <li>I focused on Black men who want to partner with other Black men. That may not be your preference or your reality, so please interpret the results with nuance.</li>
   <li>Moving to a city for love or partnership is not stupid. You will spend a decade or more with the love of your life and you might only spend a few years at a job. Choosing where you are loved most is really quite reasonable. It is part of why I'm leaving NYC soon.</li>
 </ul>
@@ -350,7 +333,7 @@ import TabSection from '../../components/TabSection.astro';
   <li>Some of you say you like bigger men, but your profile says only into muscle and expect us not to be surprised if you like us.</li>
   <li>Some of you say you like bigger men, but then you use objectifying language that can land differently for different people. Some bigger guys might like how you speak, but others won't. I have always hated when guys tell me they want to rub my belly.</li>
   <li>Stop telling us to not be surprised when you express interest. We love ourselves, but the data and pattern has shown us being ignored. You might be the exception and you should be aware that not everyone we've experienced romantically is inclusive.</li>
-  <li>The best compliments I've received were "I find you so sexy" but I've hated "I love how you feel like a weighted blanket." Some of these statements may work after a dynamic has been established, but they can come across very weird when we know nothing about you.</li>
+  <li>The best compliments I've received were "I find you so sexy" but I've hated "I love how you feel like a weighted blanket." Some of these statements may work after a dynamic has been established, but they can come across very weird when we know nothing about you. And for some men these are neutral comments, not every bigger guy likes to hear the same things.</li>
   <li>If you don't have any larger friends, maybe you should see if they might have an issue with how you're approaching men. It might help you realize something you had not considered. And if you have more than 1 friend, see how much variation you find.</li>
 </ul>
 
@@ -361,6 +344,14 @@ import TabSection from '../../components/TabSection.astro';
   <li>You do not need to solution for us. Telling us it would be easier if we lost weight, or suggesting anything when not asked for a solution is not your place. Sometimes friendship just means listening and saying "wow, that does sound hard" or "I hate that this is your experience and I want to hug you."</li>
   <li>Ask your larger friend: what do you experience in dating that you do not think I understand because of how I look or present? Some of what you hear might be hard to hear and some of it could be frustration about the system we operate in and you might catch a stray or two.</li>
   <li>If your friend might need someone to talk to that is not you, you should encourage them (and ask if they want help) to find a therapist or a community that supports them.</li>
+</ul>
+
+<h3 class="ai-h3">Start with the questions</h3>
+
+<ul class="ai-body">
+  <li>How many Black gay couples do we see of non-matching: body sizes or degree of "masculinity"? Black gay men might not date their appearance twins as white gay men do, but there are other aspects that seem to be very similarly matched.</li>
+  <li>Within your friend group, how many people have hooked up with, shared their excitement to go on a date with, or liked a social media post of someone that is a larger build? I do not mean the out of shape football player build or when muscle men call themselves "fat." I mean someone who actually has to shop plus sized and big &amp; tall.</li>
+  <li>Have you ever dated a larger bodied person? Yes, we all have preferences. I am making the point that in a community with preferences, it should be no shock that larger bodied men will have a different dating experience.</li>
 </ul>
 
 </TabSection>
@@ -392,13 +383,13 @@ import TabSection from '../../components/TabSection.astro';
 </div>
 
 <ol class="ai-source-list">
-  <li>Community poll data: TikTok, @alterrell, May 2026. n≈100 strict city-mentions from ~85 unique commenters identifying as bigger Black gay men who found a Black partner. Not statistically representative.</li>
-  <li>Williams Institute, UCLA, March 2021. Estimated LGBT adults by large metro area, based on Gallup Daily Tracking 2012-2017 applied to 2017 Census ACS estimates. All-LGBT, not race-adjusted. This is the source for the 706k NYC and 194k ATL metro figures, and so for the 3.6x multiple drawn from them.</li>
+  <li>Community poll data: my TikTok, April 2026. n≈100 strict city-mentions from ~85 unique commenters identifying as bigger Black gay men who found a Black partner. Not statistically representative.</li>
+  <li>Williams Institute, UCLA, March 2021. Estimated LGBT adults by large metro area, based on Gallup Daily Tracking 2012-2017 applied to 2017 Census ACS estimates. All-LGBT, not race-adjusted. This is the source for the 706k NYC, 209k DC and 194k ATL metro figures, and so for the 3.6x and 3.4x multiples drawn from them.</li>
   <li>CDC BRFSS 2022-2024. Self-reported BMI ≥30 among non-Hispanic Black and non-Hispanic White adults, by state. State-level only.</li>
-  <li>Black median household income: U.S. Census Bureau, ACS 2019-2023 5-Year Estimates via Neilsberg Research, 2023 inflation-adjusted dollars.</li>
+  <li>Black median household income: Economic Policy Institute, from U.S. Census Bureau 2023 American Community Survey 1-Year Estimates (Table S1903), principal-city figures, 2023 inflation-adjusted dollars.</li>
   <li>Black population share by city: Census ACS 2019-2023.</li>
 </ol>
 
-<p class="ai-stamp">Figures are as of the publish date and are not updated.</p>
+<p class="ai-stamp">Figures are as of 12-01-26 and are not updated.</p>
 
 </TabSection>
