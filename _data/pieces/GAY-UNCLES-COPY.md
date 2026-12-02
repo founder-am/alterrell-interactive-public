@@ -6,7 +6,8 @@ of the Google Doc, saved as alterrell-hq/reports/2026-12-01-gay-uncles-final-cop
 review note, editing note, source note, conventions) and are not ported, except line 5,
 the dek, which is page copy. Every line under the tab headings below is a source line,
 unchanged and in source order. The Data is merged into The Map (D-113). The 2026-07
-text this replaces is in git history at 789c6ea.
+text this replaces is in git history at 789c6ea. One ruled edit since the port: the
+last line of Sources, set to the 12-01-26 date by AMA on 2026-12-01 (D-113).
 
 ---
 
@@ -257,7 +258,7 @@ This piece draws on community-generated poll data from a TikTok post and overlay
 * Black median household income: Economic Policy Institute, from U.S. Census Bureau 2023 American Community Survey 1-Year Estimates (Table S1903), principal-city figures, 2023 inflation-adjusted dollars.  
 * Black population share by city: Census ACS 2019-2023.
 
-*Figures are as of the publish date and are not updated.*
+*Figures are as of 12-01-26 and are not updated.*
 
 ---
 
