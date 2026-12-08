@@ -86,22 +86,7 @@ export type HubCard = {
  * entry recorded — the archived file names neither, so nothing is invented.
  */
 export const EXTRA_CARDS: HubCard[] = [
-  // naming. Cancelled as an Astro route 2026-08-26 and kept as static files
-  // under public/naming/, so it has no .mdx the hub can read and no built
-  // route — precisely the case this list exists for. Every field is copied
-  // from src/content/pieces/naming.mdx, which stays parked and unbuilt:
-  // title L2, description L3, category L5. Labels from D-115 (stakes and
-  // secondary, matching naming.mdx). Date May 2026 per D-124; AMA gave the
-  // month and year only, so the day is the first and is never displayed.
-  {
-    slug: 'naming',
-    title: 'That Name Is So Ghetto',
-    description: 'What 60 years of baby name data reveals about who gets to be "normal."',
-    stakes: 'Culture & race',
-    secondary: 'Bias',
-    published: new Date('2026-05-01T00:00:00Z'),
-    category: 'culture',
-  },
+  // naming: card removed 2026-12-08, Naming is pulled until its rehab (D-127).
 ];
 
 export function isLinked(slug: string): boolean {
