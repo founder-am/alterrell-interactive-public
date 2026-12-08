@@ -2206,6 +2206,34 @@ details[open] .ai-footer-methodology summary::before {
   text-transform: uppercase;
   color: var(--ink-muted);
 }
+/* Hub card labels (D-115, D-123): primary then secondary, one filled pill
+   style for both, in the LANE-05 type. The Bible's "navy" has no token;
+   --dark-section is the hub card bar's own colour. */
+.hub-card-labels {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hub-card-label {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: var(--text-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  padding: 4px 8px;
+  border-radius: 2px;
+  background: var(--dark-section);
+  color: #ffffff;
+  white-space: nowrap;
+}
+/* Month and year under the description (D-116, D-124). */
+.hub-card-date {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--ink-secondary);
+  margin-top: 0.5rem;
+}
 .hub-card-pill {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
@@ -2234,13 +2262,13 @@ details[open] .ai-footer-methodology summary::before {
   font-size: var(--text-stamp);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #555;
+  color: var(--paper);
 }
-.hub-footer-brand span { color: var(--teal); }
+.hub-footer-brand span { color: var(--teal-light); }
 .hub-footer-credit {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  color: #333;
+  color: var(--paper);
   letter-spacing: 0.06em;
 }
 .hub-footer-right { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
@@ -2249,18 +2277,18 @@ details[open] .ai-footer-methodology summary::before {
   font-size: var(--text-stamp);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #555;
+  color: var(--paper);
   text-decoration: none;
   min-height: var(--touch);
   display: flex;
   align-items: center;
   transition: color 0.15s;
 }
-.hub-footer-link:hover { color: var(--teal); text-decoration: none; }
+.hub-footer-link:hover { color: var(--teal-light); text-decoration: none; }
 /* Was an inline style attribute on the Ko-fi link in index.astro. Same values,
  * now a class, because the page carries no styling of its own. */
 .hub-footer-link--support {
-  color: var(--teal);
+  color: var(--teal-light);
   border: 1px solid rgba(10,124,114,0.3);
   padding: 0.4rem 0.75rem;
   border-radius: 100px;

@@ -32,6 +32,8 @@ const fromMdx: HubCard[] = collection.map((piece) => ({
   title: piece.data.title,
   description: piece.data.description,
   stakes: piece.data.stakes,
+  secondary: piece.data.secondary,
+  published: piece.data.publishDate,
   category: piece.data.category,
 }));
 
@@ -39,9 +41,17 @@ const fromMdx: HubCard[] = collection.map((piece) => ({
 // coming-soon cards. A piece with an .mdx that is not in LINKED_SLUGS —
 // wheres-beyonce and gay-uncles, both unfinished — produces no card at all,
 // which is why this filters rather than sorting the unlinked ones to the end.
-// Alphabetical by slug, so the order is a property of the data and not of the
-// order the collection happens to load in.
-const bySlug = (a: HubCard, b: HubCard) => a.slug.localeCompare(b.slug);
+// Newest first by publish date (D-117), so the order is a property of the
+// data and not of the order the collection happens to load in. A card with no
+// date sorts last; equal dates fall back to slug so the order stays stable.
+const byNewest = (a: HubCard, b: HubCard) => {
+  const ta = a.published ? a.published.getTime() : -Infinity;
+  const tb = b.published ? b.published.getTime() : -Infinity;
+  return tb - ta || a.slug.localeCompare(b.slug);
+};
+// Month and year only (D-116, D-124), in UTC so the day never shifts the month.
+const monthYear = (d: Date) =>
+  d.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 // Two sources, two rules, because they answer to different invariants.
 //
@@ -63,7 +73,7 @@ const fromMdxLinked = fromMdx.filter((c) => isLinked(c.slug));
 const mdxSlugs = new Set(fromMdxLinked.map((c) => c.slug));
 const extra = EXTRA_CARDS.filter((c) => !mdxSlugs.has(c.slug));
 const extraSlugs = new Set(extra.map((c) => c.slug));
-const cards = [...fromMdxLinked, ...extra].sort(bySlug);
+const cards = [...fromMdxLinked, ...extra].sort(byNewest);
 
 const HUB_TITLE = 'Alterrell Interactive: Data unravels the structure.';
 const HUB_DESC =
@@ -142,8 +152,14 @@ const HUB_DESC =
           </div>
           <div class="hub-card-body">
             <p class="hub-card-sub">{card.description}</p>
+            {card.published && (
+              <p class="hub-card-date"><time datetime={card.published.toISOString().slice(0, 7)}>{monthYear(card.published)}</time></p>
+            )}
             <div class="hub-card-footer">
-              <span class="hub-card-stakes">{card.stakes}</span>
+              <span class="hub-card-labels">
+                {card.stakes && <span class="hub-card-label">{card.stakes}</span>}
+                {card.secondary && <span class="hub-card-label">{card.secondary}</span>}
+              </span>
               <span class="hub-card-pill pill--explore">Explore</span>
             </div>
           </div>
