@@ -13,6 +13,8 @@ const pieces = defineCollection({
     category: z.enum(['industry', 'culture', 'govt', 'health']).optional(),
     format: z.enum(['interactive', 'series']),
     stakes: z.string().optional(),
+    // Second hub card label, shown after stakes (D-115, D-123).
+    secondary: z.string().optional(),
     publishDate: z.coerce.date().optional(),
     hero: z.object({
       headline: z.string(),

@@ -64,6 +64,10 @@ export type HubCard = {
   description: string;
   /** Footer stamp. Omitted when no source in the repo carries one. */
   stakes?: string;
+  /** Second label, after stakes (D-115, D-123). Omitted where none is ruled. */
+  secondary?: string;
+  /** Publish date; the card shows its month and year (D-116, D-124). */
+  published?: Date;
   /** Left border colour. Omitted when no source in the repo names a category. */
   category?: 'industry' | 'culture' | 'govt' | 'health';
 };
@@ -86,12 +90,16 @@ export const EXTRA_CARDS: HubCard[] = [
   // under public/naming/, so it has no .mdx the hub can read and no built
   // route — precisely the case this list exists for. Every field is copied
   // from src/content/pieces/naming.mdx, which stays parked and unbuilt:
-  // title L2, description L3, category L5, stakes L7.
+  // title L2, description L3, category L5. Labels from D-115 (stakes and
+  // secondary, matching naming.mdx). Date May 2026 per D-124; AMA gave the
+  // month and year only, so the day is the first and is never displayed.
   {
     slug: 'naming',
     title: 'That Name Is So Ghetto',
     description: 'What 60 years of baby name data reveals about who gets to be "normal."',
-    stakes: 'Series',
+    stakes: 'Culture & race',
+    secondary: 'Bias',
+    published: new Date('2026-05-01T00:00:00Z'),
     category: 'culture',
   },
 ];
