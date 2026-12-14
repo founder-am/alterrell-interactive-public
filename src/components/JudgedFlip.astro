@@ -1,0 +1,66 @@
+---
+/**
+ * JudgedFlip: three flip cards on Concert Tax, The Double Standard tab,
+ * placed after "The same performance, judged twice" table.
+ *
+ * Ruled by AMA 12-11-26 (Bible D-128). Each card is one button with
+ * aria-pressed. Pressing it flips the card in place from the "he" line to the
+ * "she" line and back. Both sides are always in the DOM; the side not showing
+ * is hidden with display, never faded, so no primary text ever sits below
+ * opacity 1. Every card carries the rewrite label, so no line reads as a real
+ * review.
+ *
+ * COPY. Every visible string comes from src/data/judged-flips.json, copied
+ * character for character from CONCERT-TAX-COPY.md (D-129). AMA approved the
+ * C strings 12-11-26. Nothing on these cards is authored here.
+ *
+ * Conventions carried from ConcertBuilder.astro: ai-judged- prefix on every
+ * class; data read once by id from a script type=application/json block;
+ * state in aria-pressed, styled on the attribute; zero CSS here (section 24 of
+ * alterrell-interactive.css); no framework. Every card starts unflipped on
+ * load, so a reload resets state.
+ */
+import data from '../data/judged-flips.json';
+
+const { heading, hint, label, cards, source } = data;
+const payload = JSON.stringify(data);
+---
+<div class="ai-judged">
+
+  <script type="application/json" id="ai-judged-data" is:inline set:html={payload}></script>
+
+  <h3 class="ai-h3" id="ai-judged-heading">{heading}</h3>
+
+  <p class="ai-judged-hint">{hint}</p>
+
+  <div class="ai-judged-grid" role="group" aria-labelledby="ai-judged-heading">
+    {cards.map((c) => (
+      <button type="button" class="ai-judged-card" data-card={c.id} aria-pressed="false">
+        <span class="ai-judged-side ai-judged-front">{c.front}</span>
+        <span class="ai-judged-side ai-judged-back">{c.back}</span>
+        <span class="ai-judged-label">{label}</span>
+      </button>
+    ))}
+  </div>
+
+  <p class="ai-stamp ai-judged-source">{source}</p>
+
+</div>
+
+<script is:inline>
+(function () {
+  var root = document.querySelector('.ai-judged');
+  if (!root) return;
+  var store = document.getElementById('ai-judged-data');
+  if (!store) return;
+  JSON.parse(store.textContent);
+
+  root.querySelectorAll('.ai-judged-card').forEach(function (card) {
+    card.setAttribute('aria-pressed', 'false');
+    card.addEventListener('click', function () {
+      var on = card.getAttribute('aria-pressed') === 'true';
+      card.setAttribute('aria-pressed', on ? 'false' : 'true');
+    });
+  });
+})();
+</script>

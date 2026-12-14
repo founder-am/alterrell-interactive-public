@@ -3004,3 +3004,163 @@ body { font-size: 16px }
   .ai-concert-cards,
   .ai-concert-card-stats { grid-template-columns: 1fr; }
 }
+
+
+/* ── 24. CONCERT TAX TOOLS: HEADLINER PAIR AND JUDGED FLIP ──────
+   Two Concert Tax tools, ruled by AMA 12-11-26 (Bible D-128), copy from
+   CONCERT-TAX-COPY.md (D-129). HeadlinerPair.astro owns ai-pair-*,
+   JudgedFlip.astro owns ai-judged-*. Both components carry zero CSS.
+
+   Surfaces match the ConcertBuilder surface in section 23 (Claude ruled
+   12-11-26 on delegation; the DESIGN CORE paper conflict stays open):
+   white var(--paper-card) cards with a var(--border) edge, a teal fill for
+   the selected toggle, and a var(--ink) focus ring, never teal (R5).
+
+   Primary text is var(--ink) at full opacity everywhere. The flip hides the
+   side not showing with display:none and never fades it. Reading sizes are
+   the literal 0.9375rem for the reason section 23 gives. text-wrap: pretty
+   keeps a lone word off the last line of a label at 360. Selected and flipped
+   states are styled on [aria-pressed], the one source of truth. */
+
+.ai-pair,
+.ai-judged {
+  max-width: var(--max-tool);
+  margin: var(--space-md) auto var(--space-md);
+}
+
+/* B. Two toggles side by side; one column at 520 as in section 23. */
+.ai-pair-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-xs);
+  margin: 0.75rem 0 var(--space-sm);
+}
+
+.ai-pair-btn {
+  min-height: var(--touch);
+  min-width: var(--touch);
+  padding: 0.625rem 0.75rem;
+  background: var(--paper-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: var(--leading-snug);
+  color: var(--ink);
+  text-align: center;
+  text-wrap: pretty;
+  cursor: pointer;
+}
+.ai-pair-btn:hover { border-color: var(--teal); }
+.ai-pair-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ai-pair-btn[aria-pressed="true"] {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--paper-card);
+}
+
+.ai-pair-result {
+  padding: 1.25rem;
+  background: var(--paper-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* The fee is the card's one focal line. */
+.ai-pair-fee {
+  font-family: var(--font-editorial);
+  font-size: 1.375rem;
+  line-height: var(--leading-snug);
+  color: var(--ink);
+  text-wrap: pretty;
+  margin: 0 0 0.75rem;
+}
+
+.ai-pair-production,
+.ai-pair-cardi-line {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: var(--leading-body);
+  color: var(--ink);
+  text-wrap: pretty;
+  margin: 0 0 0.75rem;
+}
+
+/* Stamps carry bare URLs, which must break rather than overflow at 360. */
+.ai-pair-stamp,
+.ai-judged-source {
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.ai-pair-cardi {
+  margin-top: var(--space-md);
+  padding: 1.25rem;
+  background: var(--paper-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* C. Three cards across; one column at 520. */
+.ai-judged-hint {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: var(--leading-body);
+  color: var(--ink);
+  margin: 0.25rem 0 0.75rem;
+}
+
+.ai-judged-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.ai-judged-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: var(--touch);
+  min-width: var(--touch);
+  padding: 1rem;
+  background: var(--paper-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  text-align: left;
+  cursor: pointer;
+}
+.ai-judged-card:hover { border-color: var(--teal); }
+.ai-judged-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ai-judged-card[aria-pressed="true"] {
+  background: var(--orange-bg);
+  border-color: var(--orange);
+}
+
+.ai-judged-side {
+  display: block;
+  font-family: var(--font-editorial);
+  font-size: 1.125rem;
+  line-height: var(--leading-snug);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.ai-judged-back { display: none; }
+.ai-judged-card[aria-pressed="true"] .ai-judged-front { display: none; }
+.ai-judged-card[aria-pressed="true"] .ai-judged-back { display: block; }
+
+.ai-judged-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  line-height: var(--leading-snug);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+@media (max-width: 520px) {
+  .ai-pair-toggle,
+  .ai-judged-grid { grid-template-columns: 1fr; }
+}

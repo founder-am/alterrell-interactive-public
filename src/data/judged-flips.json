@@ -1,0 +1,23 @@
+{
+  "heading": "Same set, flipped",
+  "hint": "Tap to flip.",
+  "label": "Same set, flipped. This is a rewrite, not a review.",
+  "cards": [
+    {
+      "id": "energy",
+      "front": "He's low energy all night. Fans call it a vibe.",
+      "back": "She's low energy all night. Fans say she didn't show up."
+    },
+    {
+      "id": "standing",
+      "front": "He stands in one spot for the whole set. Nobody minds.",
+      "back": "She stands in one spot for the whole set. The staging is boring."
+    },
+    {
+      "id": "dancing",
+      "front": "He doesn't dance at all. He's just being himself.",
+      "back": "She dances, a little off the count. It's awkward."
+    }
+  ],
+  "source": "Patterns drawn from coverage cited in Sources: The Hollywood Reporter, Rolling Stone, The Guardian and Bustle."
+}
