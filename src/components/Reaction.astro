@@ -1,0 +1,115 @@
+---
+/**
+ * Reaction: the per-piece reaction row. Bible Appendix A D-130.
+ *
+ * Rendered once per page by src/pages/pieces/[slug].astro, after the last tab
+ * panel and before the footer, so it shows on every piece and under every
+ * tab. A tap sends one PostHog event, piece_reaction {slug, answer}, then the
+ * buttons give way to the thanks line. The answer is kept in localStorage
+ * under ai-reaction-[slug], so one browser answers once per piece.
+ *
+ * No backend. The counts line reads from the piece's frontmatter `reactions`
+ * field, which AMA updates by hand once a month. With no `reactions` field,
+ * no counts line renders.
+ *
+ * Copy is AMA's, copy of record, ruled 12-17-26 and 12-18-26. All of it lives
+ * in COPY below and nowhere else: the script reads the thanks line from the
+ * markup rather than holding a second copy of it.
+ *
+ * This file carries zero CSS rules, like the template. Every class resolves to
+ * section 25 of src/styles/alterrell-interactive.css.
+ */
+
+const COPY = {
+  question: "What's your reaction?",
+  answers: {
+    informed: 'I feel more informed',
+    knew: 'I already knew this',
+    disagree: 'I disagree',
+  },
+  countsLine: 'Last month: More informed N, Already knew N, Disagree N',
+  monthlyNote: 'Counts update monthly',
+  thanks: 'Thanks',
+} as const;
+
+interface Props {
+  slug: string;
+  counts?: {
+    informed: number;
+    knew: number;
+    disagree: number;
+    asOf?: string;
+  };
+}
+
+const { slug, counts } = Astro.props;
+
+const ANSWERS = ['informed', 'knew', 'disagree'] as const;
+
+// Fill the three N slots of the copy in order: informed, knew, disagree.
+let countsText: string | null = null;
+if (counts) {
+  const values = [counts.informed, counts.knew, counts.disagree];
+  let i = 0;
+  countsText = COPY.countsLine.replace(/\bN\b/g, () => String(values[i++]));
+}
+
+const headingId = `ai-reaction-q-${slug}`;
+---
+<section
+  class="ai-reaction"
+  aria-labelledby={headingId}
+  data-reaction-slug={slug}
+  data-as-of={counts?.asOf}
+>
+  <h2 class="ai-reaction-q" id={headingId}>{COPY.question}</h2>
+  <p class="ai-reaction-note">{COPY.monthlyNote}</p>
+  <div class="ai-reaction-buttons">
+    {ANSWERS.map((answer) => (
+      <button type="button" class="ai-reaction-btn" data-answer={answer}>
+        {COPY.answers[answer]}
+      </button>
+    ))}
+  </div>
+  <p class="ai-reaction-thanks" role="status" hidden>{COPY.thanks}</p>
+  {countsText && <p class="ai-reaction-counts">{countsText}</p>}
+</section>
+
+<script is:inline>
+(function () {
+  var roots = document.querySelectorAll('.ai-reaction[data-reaction-slug]');
+  Array.prototype.forEach.call(roots, function (root) {
+    var slug = root.getAttribute('data-reaction-slug');
+    var key = 'ai-reaction-' + slug;
+    var buttons = root.querySelector('.ai-reaction-buttons');
+    var thanks = root.querySelector('.ai-reaction-thanks');
+    var done = false;
+
+    function showThanks() {
+      done = true;
+      buttons.hidden = true;
+      thanks.hidden = false;
+    }
+
+    try {
+      if (window.localStorage.getItem(key)) showThanks();
+    } catch (e) {}
+
+    buttons.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-answer]');
+      if (!btn || done) return;
+      done = true;
+      var answer = btn.getAttribute('data-answer');
+      try {
+        if (window.posthog && typeof window.posthog.capture === 'function') {
+          window.posthog.capture('piece_reaction', { slug: slug, answer: answer });
+        }
+      } catch (err) {}
+      try {
+        window.localStorage.setItem(key, answer);
+      } catch (err) {}
+      showThanks();
+    });
+  });
+})();
+</script>

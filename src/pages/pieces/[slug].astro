@@ -8,7 +8,7 @@
  * the same list, and what separating them costs.
  *
  * DOM order is fixed and ruled:
- *   nav -> hero -> journey block -> tab bar -> tab panels -> footer
+ *   nav -> hero -> journey block -> tab bar -> tab panels -> reaction row -> footer
  * The journey block sits ABOVE the tab bar. Ruled. Do not move it.
  *
  * This file carries ZERO CSS rules, for the same reason index.astro does:
@@ -37,6 +37,7 @@ import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import '../../styles/alterrell-interactive.css';
 import { BUILT_SLUGS } from '../../lib/hub';
+import Reaction from '../../components/Reaction.astro';
 
 export async function getStaticPaths() {
   const pieces = await getCollection('pieces');
@@ -57,7 +58,7 @@ interface Props {
 const { piece } = Astro.props;
 const { Content } = await render(piece);
 
-const { title, description, hero, journey, tabs = [], publishDate } = piece.data;
+const { title, description, hero, journey, tabs = [], publishDate, reactions } = piece.data;
 const slug = Astro.params.slug;
 
 /** The one tab count. Read from frontmatter, never written down here. */
@@ -170,6 +171,10 @@ const kofiUrl = 'https://ko-fi.com/alterrell';
 <main role="main">
   <Content />
 </main>
+
+<!-- 5b. REACTION ROW. After the last tab panel, before the footer, on every
+     piece (D-130). Counts come from frontmatter `reactions` only. -->
+<Reaction slug={slug} counts={reactions} />
 
 <!-- 6. FOOTER
      Two wrapper divs were removed here on 2026-08-13, and their children
