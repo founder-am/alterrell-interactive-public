@@ -31,6 +31,15 @@ const pieces = defineCollection({
     // Share block (Overview tab)
     shareX: z.string().optional(),   // pre-encoded tweet text
     shareUrl: z.string().optional(), // canonical URL override
+    // Reaction row counts (D-130). Last month's piece_reaction totals, copied
+    // by hand from PostHog once a month. No backend. Absent means the counts
+    // line does not render. asOf names the month the counts cover.
+    reactions: z.object({
+      informed: z.number().int().nonnegative(),
+      knew: z.number().int().nonnegative(),
+      disagree: z.number().int().nonnegative(),
+      asOf: z.string().optional(),
+    }).optional(),
   }),
 });
 

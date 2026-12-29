@@ -3004,3 +3004,96 @@ body { font-size: 16px }
   .ai-concert-cards,
   .ai-concert-card-stats { grid-template-columns: 1fr; }
 }
+
+
+/* ── 25. REACTION ROW ───────────────────────────────────────────
+   src/components/Reaction.astro, one per piece page, after the last tab
+   panel and before the footer. Bible Appendix A D-130, AMA ruled 12-17-26
+   and 12-18-26: white card, 1px #D6D6D6 border, 6px radius, 12px side
+   margins on iPhone, buttons 44px or taller with a 1px ink border, counts
+   line and monthly note in DM Mono 12px ink. No gray text. No new tokens:
+   #D6D6D6 is the ruled border value, written once here.
+
+   One DOM order serves both layouts through grid areas.
+   Desktop: question and monthly note share the first line; the three
+   buttons sit in one row. Under 640px: the buttons stack full width and
+   the monthly note moves below them. */
+.ai-reaction {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "q"
+    "act"
+    "note"
+    "counts";
+  gap: var(--space-sm);
+  margin: var(--space-md) 12px;
+  padding: 1.25rem;
+  background: var(--paper-card);
+  border: 1px solid #D6D6D6;
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+.ai-reaction-q {
+  grid-area: q;
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 1.375rem;
+  line-height: var(--leading-snug);
+  color: var(--ink);
+}
+.ai-reaction-note,
+.ai-reaction-counts {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: var(--leading-snug);
+  color: var(--ink);
+}
+.ai-reaction-note { grid-area: note; }
+.ai-reaction-counts { grid-area: counts; }
+.ai-reaction-buttons,
+.ai-reaction-thanks { grid-area: act; }
+.ai-reaction-buttons {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xs);
+}
+.ai-reaction-buttons[hidden],
+.ai-reaction-thanks[hidden] { display: none; }
+.ai-reaction-btn {
+  min-height: var(--touch);
+  padding: 0.5rem 1rem;
+  background: var(--paper-card);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.ai-reaction-btn:hover { background: var(--paper-warm); }
+.ai-reaction-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ai-reaction-thanks {
+  min-height: var(--touch);
+  display: flex;
+  align-items: center;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .ai-reaction {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "q note"
+      "act act"
+      "counts counts";
+    align-items: baseline;
+    margin-inline: max(var(--space-md), (100% - var(--lane-page)) / 2);
+  }
+  .ai-reaction-buttons { grid-template-columns: repeat(3, 1fr); }
+}
