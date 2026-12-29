@@ -6,6 +6,8 @@ category: industry
 format: interactive
 stakes: "Gender"
 secondary: "Pay equity"
+hubTitle: "Concerts: Gender Pay Disparity"
+hubSubhead: "Women pay more to put on the show and take home less for it."
 publishDate: 2026-04-18
 hero:
   headline: "Female Musicians Earn Less But Share More"
@@ -468,8 +470,12 @@ import JudgedFlip from '../../components/JudgedFlip.astro';
 </div>
 
 <div class="ai-share-actions">
-  <button type="button" class="ai-share-btn ai-share-btn--copy" id="piece-copy-link"><span id="piece-copy-label">Copy link</span></button>
-  <a class="ai-share-btn ai-share-btn--download" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Finteractive.alterrell.com%2Fconcert-tax%2F&amp;text=Female+Musicians+Earn+Less+But+Share+More+%E2%80%94+Men+set+the+ceiling.+Women+are+required+to+exceed+it+just+to+belong.&amp;via=alterrell" target="_blank" rel="noopener">Share on X</a>
+  <a class="ai-share-btn ai-share-btn--download" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Finteractive.alterrell.com%2Fpieces%2Fconcert-tax%2F&amp;text=Female%20Musicians%20Earn%20Less%20But%20Share%20More&amp;via=alterrell" target="_blank" rel="noopener">Share on X</a>
+  <button type="button" class="ai-share-btn ai-share-btn--copy" id="piece-copy-link" onclick="(function(btn){var l=btn.querySelector('#piece-copy-label');navigator.clipboard.writeText('https://interactive.alterrell.com/pieces/concert-tax/').then(function(){l.textContent='Copied ✓';btn.classList.add('copied');setTimeout(function(){l.textContent='Copy link';btn.classList.remove('copied');},2000);});})(this)"><span id="piece-copy-label">Copy link</span></button>
+  <a class="ai-share-btn ai-share-btn--download" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Finteractive.alterrell.com%2Fpieces%2Fconcert-tax%2F" target="_blank" rel="noopener">Share on Facebook</a>
+  <a class="ai-share-btn ai-share-btn--download" href="https://www.threads.net/intent/post?text=Female%20Musicians%20Earn%20Less%20But%20Share%20More%20https%3A%2F%2Finteractive.alterrell.com%2Fpieces%2Fconcert-tax%2F" target="_blank" rel="noopener">Share on Threads</a>
+  <a class="ai-share-btn ai-share-btn--download" href="https://wa.me/?text=Female%20Musicians%20Earn%20Less%20But%20Share%20More%20https%3A%2F%2Finteractive.alterrell.com%2Fpieces%2Fconcert-tax%2F" target="_blank" rel="noopener">Share on WhatsApp</a>
+  <a class="ai-share-btn ai-share-btn--download" href="https://bsky.app/intent/compose?text=Female%20Musicians%20Earn%20Less%20But%20Share%20More%20https%3A%2F%2Finteractive.alterrell.com%2Fpieces%2Fconcert-tax%2F" target="_blank" rel="noopener">Share on Bluesky</a>
 </div>
 
 <p class="ai-stamp">Get the story behind the story → <a href="https://alterrell.substack.com/s/alterrell-interactive" target="_blank" rel="noopener">alterrell.substack.com</a></p>

@@ -32,7 +32,7 @@
   --ink:            #111111;
   --ink-secondary:  #444444;
   --ink-muted:      #888888;
-  --paper:          #f8f6f1;
+  --paper:          #F2F2F2;   /* page background, replaces paper #f8f6f1 (AMA 12-29-26) */
   --paper-warm:     #f0ede6;
   --paper-card:     #ffffff;
   --border:         #e0dcd4;
@@ -2140,110 +2140,148 @@ details[open] .ai-footer-methodology summary::before {
   color: var(--ink-secondary);
 }
 
-/* Grid band */
+/* Grid band. Cards and pills, 12-29-26 (AMA): white card, 1px #D6D6D6
+ * edge, 6px radius, 18px padding, a 4px bottom edge in the topic colour and
+ * no left strip. The dark band holds the hub title and the month, at one
+ * fixed height that fits two title lines plus the date, so every band in a
+ * row matches. Nothing is clipped: overflow stays visible, and a title that
+ * ever needed a third line would show, not hide. Three across from 1000px,
+ * two from 641px to 999px, one column at 640px and under; gaps 40px, 32px on phones. The topic pills are
+ * .ai-topic-pill, shared with the piece page (section 26). */
 .hub-grid-section { background: var(--paper); padding: var(--space-lg) 1.25rem var(--space-xl); }
 .hub-grid-section-inner { max-width: var(--lane-page); margin: 0 auto; }
-.hub-piece-grid { display: grid; gap: 1.25rem; margin-bottom: var(--space-md); }
-
-/* Card base */
+.hub-piece-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin-bottom: var(--space-md);
+}
 .hub-card {
-  background: var(--paper-card);
-  border: 1px solid var(--border);
-  border-left: 5px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #D6D6D6;
+  border-bottom: 4px solid var(--topic, var(--ink));
+  border-radius: 6px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
-  text-decoration: none;
-  color: inherit;
+  gap: 14px;
+  min-width: 0;
 }
-.hub-card--industry { border-left-color: var(--category-industry); }
-.hub-card--culture  { border-left-color: var(--category-culture); }
-.hub-card--govt     { border-left-color: var(--category-govt); }
-.hub-card--health   { border-left-color: var(--category-health); }
-.hub-card--live { transition: transform 0.2s; cursor: pointer; }
-.hub-card--live:hover { transform: translateY(-2px); text-decoration: none; }
-.hub-card--next { opacity: 0.45; }
-
-/* Card dark block */
-.hub-card-bar { background: #16141f; padding: 1rem 1.25rem 0.875rem; flex-shrink: 0; }
-.hub-card--next .hub-card-bar { background: #2a2a2a; }
+.hub-card[hidden] { display: none; }
+.hub-card-bar {
+  background: #16141f;
+  border-radius: 4px;
+  padding: 14px 16px;
+  height: 116px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
 .hub-card-bar-title {
   font-family: var(--font-editorial);
-  font-size: 20px;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0;
+  text-wrap: balance;
+}
+.hub-card-date {
+  font-family: var(--font-body);
+  font-size: 14px;
   font-weight: 500;
-  color: rgba(248,246,241,0.95);
-  line-height: 1.35;
+  line-height: 1.4;
+  color: #F2F2F2;
   margin: 0;
 }
-
-/* Card body */
-.hub-card-body { padding: 0.875rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
 .hub-card-sub {
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 400;
-  color: var(--ink-secondary);
-  line-height: 1.55;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0;
   flex: 1;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
 }
 .hub-card-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  margin-top: 0.375rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid var(--border);
+  column-gap: 12px;
+  row-gap: 0;
 }
-.hub-card-stakes {
-  font-family: var(--font-mono);
-  font-size: var(--text-micro);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-/* Hub card labels (D-115, D-123): primary then secondary, one filled pill
-   style for both, in the LANE-05 type. The Bible's "navy" has no token;
-   --dark-section is the hub card bar's own colour. */
-.hub-card-labels {
+.hub-card-labels { display: inline-flex; flex-wrap: wrap; column-gap: 8px; row-gap: 0; }
+/* Explore: a teal text link, arrow inside the underline. #0a7c72 on white
+ * measures 5.07:1. Margin-left auto keeps it at the row's end and lets it
+ * wrap to its own line only when the pills leave no room. */
+.hub-card-explore {
+  margin-left: auto;
   display: inline-flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.hub-card-label {
+  align-items: center;
+  min-height: var(--touch);
+  min-width: var(--touch);
   font-family: var(--font-body);
-  font-weight: 800;
-  font-size: var(--text-micro);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1.2;
-  padding: 4px 8px;
-  border-radius: 2px;
-  background: var(--dark-section);
-  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   white-space: nowrap;
 }
-/* Month and year under the description (D-116, D-124). */
-.hub-card-date {
-  font-family: var(--font-mono);
-  font-size: var(--text-micro);
-  color: var(--ink-secondary);
-  margin-top: 0.5rem;
+.hub-card-explore:hover { color: var(--ink); text-decoration: underline; }
+.hub-card-explore:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Filter state, shown only while a topic is chosen. */
+.hub-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 0 0 24px;
 }
-.hub-card-pill {
-  font-family: var(--font-mono);
-  font-size: var(--text-micro);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 0.2rem 0.55rem;
-  border-radius: 100px;
+.hub-filter[hidden] { display: none; }
+.hub-filter-status {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
 }
-.pill--explore     { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); }
-.pill--coming-soon { background: var(--paper-warm); color: var(--ink-muted); border: 1px solid var(--border); }
+.hub-filter-clear {
+  min-height: var(--touch);
+  padding: 0 16px;
+  background: #ffffff;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.hub-filter-clear:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Counter line (hub-stats.json). Renders only when the file is filled. */
+.hub-stats {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 12px;
+}
+
+/* Between phone and desktop the grid holds two across: at three across a
+ * 768px screen gives each title 153px and every title ran to three lines,
+ * past the fixed band. Measured 12-29-26. */
+@media (min-width: 641px) and (max-width: 999px) {
+  .hub-piece-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .hub-piece-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
 
 /* Footer */
 .hub-footer { background: var(--dark-section); padding: var(--space-md) 1.25rem; }
@@ -2289,7 +2327,7 @@ details[open] .ai-footer-methodology summary::before {
  * now a class, because the page carries no styling of its own. */
 .hub-footer-link--support {
   color: var(--teal-light);
-  border: 1px solid rgba(10,124,114,0.3);
+  border: 1px solid #0d9488;
   padding: 0.4rem 0.75rem;
   border-radius: 100px;
 }
@@ -2329,14 +2367,6 @@ details[open] .ai-footer-methodology summary::before {
 .ai-h2 { font-size: 44px; line-height: 1; margin-bottom: 18px }
 .ai-h3 { font-size: 17px }
 .ai-body { font-size: 16px; line-height: 1.75; margin-bottom: 28px }
-.hub-piece-grid { grid-template-columns: repeat(2,1fr); gap: 20px }
-.hub-card { border-left-width: 5px }
-.hub-card-bar { padding: 8px; min-height: 70px }
-.hub-card-bar-title { font-size: 22px; line-height: 1.15 }
-.hub-card-body { padding: 12px }
-.hub-card-sub { font-size: 11px; -webkit-line-clamp: 2 }
-.hub-card-pill { font-size: 10px }
-.hub-card-stakes { font-size: 9px }
 .ai-footer, .hub-footer { padding-block: 18px; padding-inline: 20px; font-size: 10px }
 .ai-footer-series-hub { min-height: 44px }
 .ai-footer-url { min-height: 44px }
@@ -2399,14 +2429,6 @@ details[open] .ai-footer-methodology summary::before {
   .ai-h2 { font-size: 19px; line-height: 1.15; margin-bottom: 12px }
   .ai-h3 { font-size: 17px }
   .ai-body { font-size: 16px; line-height: 1.35; margin-bottom: 18px }
-  .hub-piece-grid { grid-template-columns: repeat(1,1fr); gap: 13px }
-  .hub-card { border-left-width: 5px }
-  .hub-card-bar { padding: 1px; min-height: 48px }
-  .hub-card-bar-title { font-size: 22px; line-height: 1.15 }
-  .hub-card-body { padding: 7px }
-  .hub-card-sub { font-size: 11px; -webkit-line-clamp: 2 }
-  .hub-card-pill { font-size: 10px }
-  .hub-card-stakes { font-size: 9px }
   .ai-footer, .hub-footer { padding-block: 8px; padding-inline: 16px; font-size: 10px }
   .ai-footer-series-hub { min-height: 44px }
   .ai-footer-url { display: none; min-height: 44px }
@@ -3248,4 +3270,268 @@ body { font-size: 16px }
     margin-inline: max(var(--space-md), (100% - var(--lane-page)) / 2);
   }
   .ai-reaction-buttons { grid-template-columns: repeat(3, 1fr); }
+}
+
+
+/* ── 26. HUB AND PIECE LOOK, 12-29-26 ──────────────────────────
+   AMA ruled 12-08-26 to 12-29-26 (Bible Appendix A, D-132 onward). Appended
+   last so it wins over sections 1 to 25 at equal specificity; the hub card
+   block it replaces was rewritten in place in section 19.
+
+   Page background is #F2F2F2 on the hub and every piece (the --paper token
+   moved in section 1). Topic colour is one custom property, --topic, set by
+   a topic--* class on the hub card and on the piece's <body>; the classes
+   come from TOPIC_CLASS in src/lib/hub.ts. Every new or restyled text here is
+   var(--ink) or white at full opacity, 12px or larger, and measured at AA. */
+
+.topic--culture-race  { --topic: #7B2D8B; }
+.topic--identity      { --topic: #1F5FAE; }
+.topic--gender        { --topic: #5B2154; }
+.topic--public-health { --topic: #2E6B30; }
+.topic--government    { --topic: #22306B; }
+.topic--justice       { --topic: #2F2A6E; }
+.topic--history       { --topic: #5A6612; }
+
+/* Hub headline: "Empowerment through Data", Spectral 700, upright. */
+.hub-hero-headline { font-style: normal; }
+.hub-about { background: var(--paper); }
+
+/* Topic pills, hub card and piece page alike. The control is the 44px tap
+   area; the visible pill is the inner face. First pill: topic fill, white
+   text. Second: topic at 12% over white, topic-colour text. */
+.ai-topic-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  min-width: var(--touch);
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ai-topic-pill:hover { text-decoration: none; }
+.ai-topic-pill-face {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 4px 10px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.ai-topic-pill--primary .ai-topic-pill-face { background: var(--topic, var(--ink)); color: #ffffff; }
+.ai-topic-pill--secondary .ai-topic-pill-face {
+  background: color-mix(in srgb, var(--topic, var(--ink)) 12%, #ffffff);
+  color: var(--topic, var(--ink));
+}
+.ai-topic-pill:focus-visible { outline: none; }
+.ai-topic-pill:focus-visible .ai-topic-pill-face,
+.ai-topic-pill[aria-pressed="true"] .ai-topic-pill-face { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Piece page: the two pills sit under the hero, on the page background. */
+.ai-piece-tags {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  max-width: calc(var(--lane-page) + 40px);
+  margin: 0 auto;
+  padding: 8px 20px 0;
+}
+
+/* Tab picker: phones only. Desktop keeps the tab bar exactly as it was. */
+.ai-tab-picker { display: none; }
+
+/* Section h2: one line at 1280, stepping down to 28px at the smallest.
+   Never clipped, never an ellipsis: a heading that cannot fit wraps. */
+.ai-h2 {
+  font-size: clamp(28px, calc(16px + 2.2vw), 44px);
+  line-height: 1.1;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* Stat cards. Number in the left third, centred both ways; label in the
+   right two-thirds; source as a full-width bottom row in DM Mono 12px ink.
+   Groups of 2 and 4 go two across, 3 and 6 three across, a single card
+   spans the full width, and every group is one column under 640px. Rows
+   stretch, so cards in a row share one height. Content is unchanged. */
+.ai-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.ai-metrics:has(> .ai-metric:last-child:nth-child(3)),
+.ai-metrics:has(> .ai-metric:last-child:nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ai-metrics:has(> .ai-metric:only-child) { grid-template-columns: minmax(0, 1fr); }
+.ai-metric {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-areas: "num label" "src src";
+  grid-template-rows: 1fr auto;
+  column-gap: 14px;
+  row-gap: 12px;
+  background: #ffffff;
+  border: 1px solid #D6D6D6;
+  border-bottom: 4px solid var(--topic, var(--ink));
+  border-radius: 6px;
+  padding: 16px;
+  min-height: var(--touch);
+}
+.ai-metric-num {
+  grid-area: num;
+  align-self: center;
+  justify-self: center;
+  text-align: center;
+  margin: 0;
+  font-size: clamp(20px, 9cqi, 34px);
+  line-height: 1.05;
+  overflow-wrap: normal;
+}
+.ai-metric-label {
+  grid-area: label;
+  align-self: center;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.ai-metric-sub {
+  grid-area: src;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid #D6D6D6;
+}
+
+/* Tables: full width, white card with the 4px topic edge. 17px desktop,
+   14px phone, 8px 14px cells, numbers right-aligned (.ai-num, set in the
+   mdx or by the template script for cells that hold only a figure). */
+.ai-table-wrap {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #D6D6D6;
+  border-bottom: 4px solid var(--topic, var(--ink));
+  border-radius: 6px;
+}
+.ai-table { width: 100%; font-size: 17px; }
+.ai-table td, .ai-table th { padding: 8px 14px; }
+.ai-table td { color: var(--ink); }
+.ai-table th {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  background: #ffffff;
+}
+.ai-table .ai-table-section { font-size: 14px; color: var(--ink); letter-spacing: 0; text-transform: none; }
+.ai-table td.ai-num, .ai-table th.ai-num { text-align: right; }
+
+/* Callouts: a 4px top edge in place of the coloured left border. */
+.ai-callout,
+.ai-callout--orange,
+.ai-callout--dark,
+.ai-callout--warning {
+  border-left: 0;
+  border-top: 4px solid var(--teal);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+}
+.ai-callout--orange,
+.ai-callout--dark { border-top-color: var(--orange); }
+.ai-callout--warning { border-top-color: var(--warning); }
+
+/* Piece footer to AA on #16141f: #F2F2F2 measures 16.26:1. */
+.ai-footer-wordmark,
+.ai-footer-copy,
+.ai-footer-url { color: #F2F2F2; }
+.ai-footer-copy,
+.ai-footer-url { font-size: 12px; }
+
+/* Phones: one 12px left edge for nav, headline, intro, pills, picker,
+   cards and section content; 40px hero headline on pieces. */
+@media (max-width: 640px) {
+  .ai-nav { padding-inline: 12px; }
+  .ai-hero, .hub-hero { padding-inline: 12px; }
+  .hub-about, .hub-grid-section, .ai-section, .ai-journey, .ai-footer, .hub-footer { padding-inline: 12px; }
+  .ai-inner, .hub-hero-inner, .hub-about-inner, .hub-grid-section-inner, .ai-journey-inner, .ai-footer-inner, .hub-footer-inner { padding-inline: 0; }
+  .ai-piece-tags { padding: 8px 12px 0; }
+
+  .ai-hero-hed { font-size: 40px; line-height: 1.05; margin-bottom: 8px; max-width: none; }
+  .hub-hero-headline { font-size: 40px; line-height: 1.05; max-width: none; }
+
+  .ai-metrics,
+  .ai-metrics:has(> .ai-metric:last-child:nth-child(3)),
+  .ai-metrics:has(> .ai-metric:last-child:nth-child(6)) { grid-template-columns: minmax(0, 1fr); }
+
+  .ai-table { font-size: 14px; }
+  .ai-table th { font-size: 14px; }
+
+  /* Tab picker: one 44px control with the current section, "N of M
+     sections" and a menu. The tablist itself becomes the menu, so the ARIA
+     triad and the tab script are unchanged. */
+  .ai-tab-picker {
+    display: block;
+    position: sticky;
+    top: var(--nav-height);
+    z-index: 101;
+    background: #ffffff;
+    border-bottom: 1px solid #D6D6D6;
+    padding: 0 12px;
+  }
+  .ai-tab-picker-btn {
+    width: 100%;
+    min-height: var(--touch);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    background: none;
+    border: 0;
+    text-align: left;
+    color: var(--ink);
+  }
+  .ai-tab-picker-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .ai-tab-picker-current { flex: 1; min-width: 0; font-family: var(--font-body); font-size: 16px; font-weight: 700; }
+  .ai-tab-picker-count { font-family: var(--font-body); font-size: 14px; font-weight: 500; white-space: nowrap; }
+  .ai-tab-picker-icon { font-size: 14px; line-height: 1; }
+  .ai-tab-picker-btn[aria-expanded="true"] .ai-tab-picker-icon { transform: rotate(180deg); }
+
+  .ai-tabs.ai-tabs--fill { display: none; }
+  .ai-tabs.ai-tabs--fill.is-open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: calc(var(--nav-height) + var(--touch));
+    left: 12px;
+    right: 12px;
+    z-index: 150;
+    max-height: calc(100vh - var(--nav-height) - var(--touch) - 24px);
+    overflow-y: auto;
+    padding: 4px;
+    background: #ffffff;
+    border: 1px solid #D6D6D6;
+    border-radius: 6px;
+    box-shadow: var(--shadow-lg);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .ai-tabs--fill.is-open .ai-tab {
+    flex: none;
+    justify-content: flex-start;
+    height: var(--touch);
+    padding: 0 12px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 4px;
+  }
 }
