@@ -36,7 +36,7 @@
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import '../../styles/alterrell-interactive.css';
-import { BUILT_SLUGS } from '../../lib/hub';
+import { BUILT_SLUGS, TOPIC_CLASS, tagParam } from '../../lib/hub';
 import Reaction from '../../components/Reaction.astro';
 
 export async function getStaticPaths() {
@@ -58,7 +58,12 @@ interface Props {
 const { piece } = Astro.props;
 const { Content } = await render(piece);
 
-const { title, description, hero, journey, tabs = [], publishDate, reactions } = piece.data;
+const { title, description, hero, journey, tabs = [], publishDate, reactions, stakes, secondary } = piece.data;
+
+/** The same two pills as the hub card, in the same order (LANE-01). Each
+ *  links to the hub filtered to that label (AMA 12-29-26). */
+const labels = [stakes, secondary].filter(Boolean) as string[];
+const topicClass = stakes ? TOPIC_CLASS[stakes] : undefined;
 const slug = Astro.params.slug;
 
 /** The one tab count. Read from frontmatter, never written down here. */
@@ -93,10 +98,10 @@ const kofiUrl = 'https://ko-fi.com/alterrell';
   <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,700;1,700&family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script is:inline>
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once identify setPersonProperties group reset get_distinct_id onFeatureFlags getFeatureFlag isFeatureEnabled reloadFeatureFlags opt_in_capturing opt_out_capturing has_opted_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-    posthog.init('phc_mjTmFNrjDdPUcqXRSRKHiUbmXJ9pxXc5ueGjzkRehY6c', {api_host: 'https://us.i.posthog.com'});
+    posthog.init('phc_mjTmFNrjDdPUcqXRSRKHiUbmXJ9pxXc5ueGjzkRehY6c', {api_host: 'https://us.i.posthog.com', disable_session_recording: true});
   </script>
 </head>
-<body class="has-nav">
+<body class:list={['has-nav', topicClass]}>
 
 <!-- 1. NAV. Visible at every width, 360 included. Wordmark + All pieces. -->
 <nav class="ai-nav" role="navigation" aria-label="Platform navigation">
@@ -114,6 +119,18 @@ const kofiUrl = 'https://ko-fi.com/alterrell';
     {publishDate && <p class="ai-hero-date">Published <time datetime={publishDate.toISOString().slice(0, 10)}>{publishDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time></p>}
   </div>
 </header>
+
+<!-- 2b. TOPIC PILLS. Under the hero, the hub card's two labels in order. -->
+{labels.length > 0 && (
+  <div class="ai-piece-tags" aria-label="Topics">
+    {labels.map((label, i) => (
+      <a
+        href={`/?tag=${tagParam(label)}#work`}
+        class:list={['ai-topic-pill', i === 0 ? 'ai-topic-pill--primary' : 'ai-topic-pill--secondary']}
+      ><span class="ai-topic-pill-face">{label}</span></a>
+    ))}
+  </div>
+)}
 
 <!-- 3. JOURNEY BLOCK. Above the tab bar. Ruled. Do not move it.
      Two paths: Read and Support. There is no third (Watch) path.
@@ -143,6 +160,19 @@ const kofiUrl = 'https://ko-fi.com/alterrell';
     </a>
   </div>
 </section>
+
+<!-- 4a. TAB PICKER. Under 640px only (AMA 12-29-26): one 44px control
+     naming the current section and "N of M sections", opening the tab bar
+     below as its menu. Hidden on desktop, where the tab bar is unchanged. -->
+{TAB_COUNT > 0 && (
+  <div class="ai-tab-picker">
+    <button type="button" class="ai-tab-picker-btn" id="piece-tab-picker" aria-expanded="false" aria-controls="piece-tabs">
+      <span class="ai-tab-picker-current" id="piece-tab-picker-current">{tabs[0].label}</span>
+      <span class="ai-tab-picker-count" id="piece-tab-picker-count">1 of {TAB_COUNT} sections</span>
+      <span class="ai-tab-picker-icon" aria-hidden="true">&#9662;</span>
+    </button>
+  </div>
+)}
 
 <!-- 4. TAB BAR. TAB_COUNT tabs, all of them from frontmatter. -->
 {TAB_COUNT > 0 && (
@@ -207,6 +237,43 @@ const kofiUrl = 'https://ko-fi.com/alterrell';
   // Nothing in this script counts tabs a second way.
   var tabs = Array.prototype.slice.call(bar.querySelectorAll('[role=tab]'));
 
+  // Phone picker (AMA 12-29-26). Under 640px the tab bar is the picker's
+  // menu: hidden until the picker opens it. Desktop never shows the picker.
+  var picker = document.getElementById('piece-tab-picker');
+  var pickerCurrent = document.getElementById('piece-tab-picker-current');
+  var pickerCount = document.getElementById('piece-tab-picker-count');
+  function setMenu(open, focusPicker) {
+    if (!picker) return;
+    bar.classList.toggle('is-open', open);
+    picker.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      // The menu opens directly under the picker, wherever it sits.
+      bar.style.top = Math.round(picker.getBoundingClientRect().bottom) + 'px';
+      bar.style.maxHeight = Math.max(176, window.innerHeight - picker.getBoundingClientRect().bottom - 12) + 'px';
+      var cur = bar.querySelector('[aria-selected=true]') || tabs[0];
+      if (cur) cur.focus();
+    } else if (focusPicker) {
+      picker.focus();
+    }
+  }
+  if (picker) {
+    picker.addEventListener('click', function () {
+      setMenu(picker.getAttribute('aria-expanded') !== 'true');
+    });
+    // Keep the open menu attached to the sticky picker while the page scrolls.
+    window.addEventListener('scroll', function () {
+      if (bar.classList.contains('is-open')) bar.style.top = Math.round(picker.getBoundingClientRect().bottom) + 'px';
+    }, { passive: true });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && bar.classList.contains('is-open')) setMenu(false, true);
+    });
+    document.addEventListener('click', function (e) {
+      if (!bar.classList.contains('is-open')) return;
+      if (bar.contains(e.target) || picker.contains(e.target)) return;
+      setMenu(false);
+    });
+  }
+
   function activate(targetId) {
     tabs.forEach(function (t) {
       var on = t.getAttribute('data-target') === targetId;
@@ -216,15 +283,24 @@ const kofiUrl = 'https://ko-fi.com/alterrell';
       if (panel) panel.classList.toggle('active', on);
     });
     var live = tabs.filter(function (t) { return t.getAttribute('data-target') === targetId; })[0];
-    if (live) live.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    if (live && !bar.classList.contains('is-open')) live.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    if (live && pickerCurrent) {
+      pickerCurrent.textContent = live.textContent;
+      pickerCount.textContent = (tabs.indexOf(live) + 1) + ' of ' + tabs.length + ' sections';
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () { activate(tab.getAttribute('data-target')); });
+    tab.addEventListener('click', function () {
+      activate(tab.getAttribute('data-target'));
+      if (bar.classList.contains('is-open')) setMenu(false, true);
+    });
     tab.addEventListener('keydown', function (e) {
       var i = tabs.indexOf(tab);
-      var to = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1;
+      var fwd = e.key === 'ArrowRight' || e.key === 'ArrowDown';
+      var back = e.key === 'ArrowLeft' || e.key === 'ArrowUp';
+      var to = fwd ? i + 1 : back ? i - 1 : -1;
       if (to < 0 || to >= tabs.length) return;
       e.preventDefault();
       tabs[to].focus();
@@ -238,6 +314,35 @@ const kofiUrl = 'https://ko-fi.com/alterrell';
   }
   checkOverflow();
   window.addEventListener('resize', checkOverflow);
+})();
+
+(function () {
+  // Numbers right-aligned in every table (AMA 12-29-26). A cell that holds
+  // only a figure (currency, percent, multiple, count) gets .ai-num, the
+  // platform class the Sodium and Gay Uncles tables already carry. A column
+  // whose filled body cells are mostly figures is aligned right as a whole,
+  // header included, so a note such as "not reported separately" sits on
+  // the same edge as the numbers. No text changes.
+  var FIG = /^[~≈<>+\-\u2212\u2013]?\s*[$£€]?\s*[\d][\d.,]*\s*(%|x|×|[KMB]|k|bn|m)?\+?$/;
+  document.querySelectorAll('.ai-table').forEach(function (table) {
+    var num = {}, filled = {};
+    var rows = table.querySelectorAll('tbody tr');
+    rows.forEach(function (tr) {
+      Array.prototype.forEach.call(tr.children, function (cell, i) {
+        var t = cell.textContent.replace(/\s+/g, ' ').trim();
+        if (!t) return;
+        filled[i] = (filled[i] || 0) + 1;
+        if (FIG.test(t)) { num[i] = (num[i] || 0) + 1; cell.classList.add('ai-num'); }
+      });
+    });
+    var right = function (i) { return num[i] && num[i] * 2 > filled[i]; };
+    rows.forEach(function (tr) {
+      Array.prototype.forEach.call(tr.children, function (cell, i) { if (right(i)) cell.classList.add('ai-num'); });
+    });
+    var head = table.querySelector('thead tr');
+    if (!head) return;
+    Array.prototype.forEach.call(head.children, function (th, i) { if (right(i)) th.classList.add('ai-num'); });
+  });
 })();
 </script>
 

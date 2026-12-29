@@ -7,6 +7,7 @@ format: interactive
 publishDate: 2026-03-15
 stakes: "Public health"
 secondary: "Nutrition"
+hubSubhead: "Same chain, same order, more than double the salt in the US."
 hero:
   headline: "Fast Food's Hidden Sodium Tax"
   dek: "The sodium in your meal and the ads targeting your zip code aren't accidents. They're architecture — and they're driving a healthcare crisis that costs all of us."
@@ -434,8 +435,12 @@ import SodiumPicker from '../../components/SodiumPicker.astro';
 </div>
 
 <div class="ai-share-actions">
-  <button type="button" class="ai-share-btn ai-share-btn--copy" id="piece-copy-link"><span id="piece-copy-label">Copy link</span></button>
-  <a class="ai-share-btn ai-share-btn--download" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Finteractive.alterrell.com%2Fpieces%2Ffast-food-sodium%2F&amp;text=Fast+Food%27s+Hidden+Sodium+Tax+%E2%80%94+How+the+cheapest+meals+carry+the+heaviest+health+cost.&amp;via=alterrell" target="_blank" rel="noopener">Share on X</a>
+  <a class="ai-share-btn ai-share-btn--download" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Finteractive.alterrell.com%2Fpieces%2Ffast-food-sodium%2F&amp;text=Fast%20Food%27s%20Hidden%20Sodium%20Tax&amp;via=alterrell" target="_blank" rel="noopener">Share on X</a>
+  <button type="button" class="ai-share-btn ai-share-btn--copy" id="piece-copy-link" onclick="(function(btn){var l=btn.querySelector('#piece-copy-label');navigator.clipboard.writeText('https://interactive.alterrell.com/pieces/fast-food-sodium/').then(function(){l.textContent='Copied ✓';btn.classList.add('copied');setTimeout(function(){l.textContent='Copy link';btn.classList.remove('copied');},2000);});})(this)"><span id="piece-copy-label">Copy link</span></button>
+  <a class="ai-share-btn ai-share-btn--download" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Finteractive.alterrell.com%2Fpieces%2Ffast-food-sodium%2F" target="_blank" rel="noopener">Share on Facebook</a>
+  <a class="ai-share-btn ai-share-btn--download" href="https://www.threads.net/intent/post?text=Fast%20Food%27s%20Hidden%20Sodium%20Tax%20https%3A%2F%2Finteractive.alterrell.com%2Fpieces%2Ffast-food-sodium%2F" target="_blank" rel="noopener">Share on Threads</a>
+  <a class="ai-share-btn ai-share-btn--download" href="https://wa.me/?text=Fast%20Food%27s%20Hidden%20Sodium%20Tax%20https%3A%2F%2Finteractive.alterrell.com%2Fpieces%2Ffast-food-sodium%2F" target="_blank" rel="noopener">Share on WhatsApp</a>
+  <a class="ai-share-btn ai-share-btn--download" href="https://bsky.app/intent/compose?text=Fast%20Food%27s%20Hidden%20Sodium%20Tax%20https%3A%2F%2Finteractive.alterrell.com%2Fpieces%2Ffast-food-sodium%2F" target="_blank" rel="noopener">Share on Bluesky</a>
 </div>
 
 <p class="ai-stamp">Get the story behind the story → <a href="https://alterrell.substack.com/s/alterrell-interactive" target="_blank" rel="noopener">alterrell.substack.com</a></p>

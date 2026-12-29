@@ -16,6 +16,11 @@
  *   carousel     not a hub element
  *   hub journey  cut 2026-08-13; the journey block belongs to a piece
  *
+ * Look of 12-29-26 (AMA, D-132 onward in the Bible): headline "Empowerment
+ * through Data", page on #F2F2F2, white cards with a 4px bottom edge in the
+ * topic colour, a fixed-height dark band holding the hub title and date, and
+ * two topic pills that filter the hub. The card is not a link; "Explore" is.
+ *
  * Cards: one per .mdx in src/content/pieces, plus every entry in
  * EXTRA_CARDS. A card links only if its slug is in LINKED_SLUGS, which is
  * also the list src/pages/pieces/[slug].astro builds from, so an href can
@@ -23,14 +28,19 @@
  */
 import { getCollection } from 'astro:content';
 import '../styles/alterrell-interactive.css';
-import { EXTRA_CARDS, CATEGORY_CLASS, isLinked, type HubCard } from '../lib/hub';
+import { EXTRA_CARDS, TOPIC_CLASS, isLinked, tagParam, type HubCard } from '../lib/hub';
+// Raw text, so an empty file builds. The counter line renders only when the
+// file parses and carries all three fields (AMA 12-29-26: file left empty,
+// line hidden).
+import statsRaw from '../data/hub-stats.json?raw';
 
 const collection = await getCollection('pieces');
 
 const fromMdx: HubCard[] = collection.map((piece) => ({
   slug: (piece as any).slug ?? piece.id.replace(/\.mdx?$/, ''),
-  title: piece.data.title,
-  description: piece.data.description,
+  // Hub-only title and subhead where the frontmatter carries one (12-29-26).
+  title: piece.data.hubTitle ?? piece.data.title,
+  description: piece.data.hubSubhead ?? piece.data.description,
   stakes: piece.data.stakes,
   secondary: piece.data.secondary,
   published: piece.data.publishDate,
@@ -75,7 +85,19 @@ const extra = EXTRA_CARDS.filter((c) => !mdxSlugs.has(c.slug));
 const extraSlugs = new Set(extra.map((c) => c.slug));
 const cards = [...fromMdxLinked, ...extra].sort(byNewest);
 
-const HUB_TITLE = 'Alterrell Interactive: Data unravels the structure.';
+const HUB_HEADLINE = 'Empowerment through Data';
+const HUB_TITLE = `Alterrell Interactive: ${HUB_HEADLINE}`;
+
+type HubStats = { month: string; peopleReached: string | number; updatedNote: string };
+let stats: HubStats | null = null;
+try {
+  const parsed = statsRaw.trim() ? JSON.parse(statsRaw) : null;
+  if (parsed && parsed.month && parsed.peopleReached != null && parsed.updatedNote) stats = parsed;
+} catch {
+  stats = null;
+}
+
+const labelsOf = (c: HubCard) => [c.stakes, c.secondary].filter(Boolean) as string[];
 const HUB_DESC =
   'Alterrell Interactive builds civic and cultural data tools for people who know something is wrong but have never seen the numbers that prove it.';
 ---
@@ -103,7 +125,7 @@ const HUB_DESC =
   <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,700;1,700&family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script is:inline>
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once identify setPersonProperties group reset get_distinct_id onFeatureFlags getFeatureFlag isFeatureEnabled reloadFeatureFlags opt_in_capturing opt_out_capturing has_opted_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-    posthog.init('phc_mjTmFNrjDdPUcqXRSRKHiUbmXJ9pxXc5ueGjzkRehY6c', {api_host: 'https://us.i.posthog.com'});
+    posthog.init('phc_mjTmFNrjDdPUcqXRSRKHiUbmXJ9pxXc5ueGjzkRehY6c', {api_host: 'https://us.i.posthog.com', disable_session_recording: true});
   </script>
 </head>
 <body class="has-nav">
@@ -119,55 +141,115 @@ const HUB_DESC =
 <!-- Headline wraps on text-wrap: balance. Never a <br>. -->
 <header class="hub-hero" role="banner">
   <div class="hub-hero-inner">
-    <h1 class="hub-hero-headline"><em>Data</em> unravels <em>the structure.</em></h1>
+    <h1 class="hub-hero-headline">{HUB_HEADLINE}</h1>
   </div>
 </header>
 
 <section class="hub-about">
   <div class="hub-about-inner">
     <p>{HUB_DESC}</p>
+    {stats && (
+      <p class="hub-stats">People reached in {stats.month}: {stats.peopleReached}. {stats.updatedNote}</p>
+    )}
   </div>
 </section>
 
 <main id="work" class="hub-grid-section" role="main">
   <div class="hub-grid-section-inner">
-    <div class="hub-piece-grid">
-      {/* One card shape, because every card is a link now. The coming-soon
-          branch that used to live here was removed 2026-08-13 with the
-          no-coming-soons ruling: `cards` is filtered to LINKED_SLUGS above,
-          so an unlinked branch would have been unreachable code carrying a
-          "Coming soon" string into a build that must not contain one. */}
-      {cards.map((card) => (
-        <a
-          href={extraSlugs.has(card.slug) ? `/${card.slug}/` : `/pieces/${card.slug}/`}
-          class:list={[
-            'hub-card',
-            'hub-card--live',
-            card.category ? CATEGORY_CLASS[card.category] : undefined,
-          ]}
-          aria-label={card.title}
-        >
-          <div class="hub-card-bar">
-            <h2 class="hub-card-bar-title">{card.title}</h2>
-          </div>
-          <div class="hub-card-body">
+    <!-- Filter state. Hidden until a topic pill is tapped. -->
+    <div class="hub-filter" id="hub-filter" hidden>
+      <p class="hub-filter-status" id="hub-filter-status" role="status"></p>
+      <button type="button" class="hub-filter-clear" id="hub-filter-clear">Show all pieces</button>
+    </div>
+    <div class="hub-piece-grid" id="hub-piece-grid">
+      {cards.map((card) => {
+        const href = extraSlugs.has(card.slug) ? `/${card.slug}/` : `/pieces/${card.slug}/`;
+        const labels = labelsOf(card);
+        return (
+          <article
+            class:list={['hub-card', card.stakes ? TOPIC_CLASS[card.stakes] : undefined]}
+            data-tags={labels.map(tagParam).join(' ')}
+          >
+            <div class="hub-card-bar">
+              <h2 class="hub-card-bar-title">{card.title}</h2>
+              {card.published && (
+                <p class="hub-card-date"><time datetime={card.published.toISOString().slice(0, 7)}>{monthYear(card.published)}</time></p>
+              )}
+            </div>
             <p class="hub-card-sub">{card.description}</p>
-            {card.published && (
-              <p class="hub-card-date"><time datetime={card.published.toISOString().slice(0, 7)}>{monthYear(card.published)}</time></p>
-            )}
             <div class="hub-card-footer">
               <span class="hub-card-labels">
-                {card.stakes && <span class="hub-card-label">{card.stakes}</span>}
-                {card.secondary && <span class="hub-card-label">{card.secondary}</span>}
+                {labels.map((label, i) => (
+                  <button
+                    type="button"
+                    class:list={['ai-topic-pill', i === 0 ? 'ai-topic-pill--primary' : 'ai-topic-pill--secondary']}
+                    data-tag={tagParam(label)}
+                    data-label={label}
+                    aria-pressed="false"
+                  ><span class="ai-topic-pill-face">{label}</span></button>
+                ))}
               </span>
-              <span class="hub-card-pill pill--explore">Explore</span>
+              <a href={href} class="hub-card-explore" aria-label={`Explore ${card.title}`}>Explore&rarr;</a>
             </div>
-          </div>
-        </a>
-      ))}
+          </article>
+        );
+      })}
     </div>
   </div>
 </main>
+
+<script is:inline>
+(function () {
+  // Topic filter (AMA 12-29-26). Tapping a pill shows only the cards that
+  // carry that label; "Show all pieces" clears it. The choice lives in ?tag=
+  // so a piece page's pill can link straight to a filtered hub.
+  var grid = document.getElementById('hub-piece-grid');
+  var bar = document.getElementById('hub-filter');
+  var status = document.getElementById('hub-filter-status');
+  var clear = document.getElementById('hub-filter-clear');
+  if (!grid || !bar) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.hub-card'));
+  var pills = Array.prototype.slice.call(grid.querySelectorAll('.ai-topic-pill'));
+
+  function apply(tag, push) {
+    var shown = 0, label = '';
+    cards.forEach(function (c) {
+      var on = !tag || (' ' + c.getAttribute('data-tags') + ' ').indexOf(' ' + tag + ' ') >= 0;
+      c.hidden = !on;
+      if (on) shown++;
+    });
+    pills.forEach(function (p) {
+      var on = !!tag && p.getAttribute('data-tag') === tag;
+      p.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) label = p.getAttribute('data-label');
+    });
+    if (tag && shown > 0) {
+      bar.hidden = false;
+      status.textContent = 'Showing ' + label + ': ' + shown + (shown === 1 ? ' piece' : ' pieces');
+    } else {
+      bar.hidden = true;
+      status.textContent = '';
+      if (tag) { cards.forEach(function (c) { c.hidden = false; }); tag = ''; }
+    }
+    if (push) {
+      var u = new URL(window.location.href);
+      if (tag) u.searchParams.set('tag', tag); else u.searchParams.delete('tag');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    }
+  }
+
+  pills.forEach(function (p) {
+    p.addEventListener('click', function () {
+      var tag = p.getAttribute('data-tag');
+      apply(p.getAttribute('aria-pressed') === 'true' ? '' : tag, true);
+    });
+  });
+  clear.addEventListener('click', function () { apply('', true); });
+
+  var start = new URL(window.location.href).searchParams.get('tag');
+  if (start) apply(start, false);
+})();
+</script>
 
 <footer class="hub-footer" role="contentinfo">
   <div class="hub-footer-inner">

@@ -14,7 +14,14 @@ const pieces = defineCollection({
     format: z.enum(['interactive', 'series']),
     stakes: z.string().optional(),
     // Second hub card label, shown after stakes (D-115, D-123).
+    // From 12-29-26 stakes is the topic: it sets the card and pill colour
+    // (TOPIC_CLASS in src/lib/hub.ts). category is kept and unused.
     secondary: z.string().optional(),
+    // Hub-only card title and subhead (AMA 12-29-26). The piece page keeps
+    // title, description and hero unchanged; absent means the hub falls back
+    // to title and description.
+    hubTitle: z.string().optional(),
+    hubSubhead: z.string().optional(),
     publishDate: z.coerce.date().optional(),
     hero: z.object({
       headline: z.string(),

@@ -99,3 +99,27 @@ export const CATEGORY_CLASS: Record<string, string> = {
   govt: 'hub-card--govt',
   health: 'hub-card--health',
 };
+
+/**
+ * Topic colours (AMA 12-29-26). The first label on a card (stakes) is its
+ * topic, and the topic sets the card's 4px bottom edge and both pills: the
+ * first pill filled in the topic colour with white text, the second a 12%
+ * tint with topic-colour text. Each class sets one custom property, --topic,
+ * in section 26 of the stylesheet. Contrast measured 12-29-26: white on every
+ * topic colour is 6.28:1 or higher, topic colour on its 12% tint 5.31:1 or
+ * higher. The old category field stays in the schema, unused.
+ */
+export const TOPIC_CLASS: Record<string, string> = {
+  'Culture & race': 'topic--culture-race',
+  Identity: 'topic--identity',
+  Gender: 'topic--gender',
+  'Public health': 'topic--public-health',
+  Government: 'topic--government',
+  Justice: 'topic--justice',
+  History: 'topic--history',
+};
+
+/** The URL value for a label, used by the hub filter (?tag=). */
+export function tagParam(label: string): string {
+  return label.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
