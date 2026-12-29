@@ -7,8 +7,8 @@
  * aria-pressed. Pressing it flips the card in place from the "he" line to the
  * "she" line and back. Both sides are always in the DOM; the side not showing
  * is hidden with display, never faded, so no primary text ever sits below
- * opacity 1. Every card carries the rewrite label, so no line reads as a real
- * review.
+ * opacity 1. One intro line under the heading says these are written, not
+ * real reviews (AMA 12-29-26); the cards carry no label.
  *
  * COPY. Every visible string comes from src/data/judged-flips.json, copied
  * character for character from CONCERT-TAX-COPY.md (D-129). AMA approved the
@@ -22,7 +22,7 @@
  */
 import data from '../data/judged-flips.json';
 
-const { heading, hint, label, cards, source } = data;
+const { heading, intro, cards, source } = data;
 const payload = JSON.stringify(data);
 ---
 <div class="ai-judged">
@@ -31,14 +31,13 @@ const payload = JSON.stringify(data);
 
   <h3 class="ai-h3" id="ai-judged-heading">{heading}</h3>
 
-  <p class="ai-judged-hint">{hint}</p>
+  <p class="ai-judged-intro" id="ai-judged-intro">{intro}</p>
 
-  <div class="ai-judged-grid" role="group" aria-labelledby="ai-judged-heading">
+  <div class="ai-judged-grid" role="group" aria-labelledby="ai-judged-heading" aria-describedby="ai-judged-intro">
     {cards.map((c) => (
       <button type="button" class="ai-judged-card" data-card={c.id} aria-pressed="false">
         <span class="ai-judged-side ai-judged-front">{c.front}</span>
         <span class="ai-judged-side ai-judged-back">{c.back}</span>
-        <span class="ai-judged-label">{label}</span>
       </button>
     ))}
   </div>

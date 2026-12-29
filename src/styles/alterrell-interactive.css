@@ -3087,9 +3087,11 @@ body { font-size: 16px }
   margin: 0 0 0.75rem;
 }
 
-/* Stamps carry bare URLs, which must break rather than overflow at 360. */
+/* Stamps in these two tools are 12px (AMA 12-26-26), scoped here so the
+   shared .ai-stamp rule is untouched. Shortened stamps carry no URL. */
 .ai-pair-stamp,
 .ai-judged-source {
+  font-size: 12px;
   overflow-wrap: anywhere;
   margin: 0;
 }
@@ -3103,7 +3105,7 @@ body { font-size: 16px }
 }
 
 /* C. Three cards across; one column at 520. */
-.ai-judged-hint {
+.ai-judged-intro {
   font-family: var(--font-body);
   font-size: 0.9375rem;
   line-height: var(--leading-body);
@@ -3150,15 +3152,6 @@ body { font-size: 16px }
 .ai-judged-back { display: none; }
 .ai-judged-card[aria-pressed="true"] .ai-judged-front { display: none; }
 .ai-judged-card[aria-pressed="true"] .ai-judged-back { display: block; }
-
-.ai-judged-label {
-  display: block;
-  font-family: var(--font-body);
-  font-size: 0.8125rem;
-  line-height: var(--leading-snug);
-  color: var(--ink);
-  text-wrap: pretty;
-}
 
 @media (max-width: 520px) {
   .ai-pair-toggle,
