@@ -1,0 +1,92 @@
+---
+/**
+ * HeadlinerPair: the "two checks" card on Concert Tax, The Data tab.
+ *
+ * Ruled by AMA 12-11-26 (Bible D-128). A two-button toggle between Justin
+ * Bieber and Sabrina Carpenter at Coachella 2026, each with a reported fee,
+ * a production line and its own source stamp. Cardi B, Coachella 2018, sits
+ * beneath as the one case where fee and production are both public.
+ *
+ * This card does not touch TicketSplit or the static $100 receipt, so D-40
+ * stands.
+ *
+ * COPY. Every visible string comes from src/data/concert-pairs.json, which is
+ * copied character for character from the copy of record,
+ * alterrell-hq/.../piece-briefs-and-fact-packs/CONCERT-TAX-COPY.md (D-129).
+ * Nothing on this card is authored here.
+ *
+ * Conventions carried from ConcertBuilder.astro: every class is prefixed
+ * ai-pair-; the data crosses to the browser in a script type=application/json
+ * block read once by id; selected state lives in aria-pressed and is styled on
+ * the attribute; zero CSS here (rules in alterrell-interactive.css, section
+ * 24); no framework, plain script is:inline.
+ *
+ * The default pair is rendered on the server, so the card reads correctly
+ * before or without the script, and a reload always returns to it.
+ */
+import data from '../data/concert-pairs.json';
+
+const { heading, pairs, cardi, defaultId } = data;
+const first = pairs.find((p) => p.id === defaultId) || pairs[0];
+const payload = JSON.stringify(data);
+---
+<div class="ai-pair">
+
+  <script type="application/json" id="ai-pair-data" is:inline set:html={payload}></script>
+
+  <h3 class="ai-h3" id="ai-pair-heading">{heading}</h3>
+
+  <div class="ai-pair-toggle" role="group" aria-labelledby="ai-pair-heading">
+    {pairs.map((p) => (
+      <button type="button" class="ai-pair-btn" data-pair={p.id} aria-pressed={p.id === first.id ? 'true' : 'false'}>{p.name}</button>
+    ))}
+  </div>
+
+  <div class="ai-pair-result" id="ai-pair-result" aria-live="polite">
+    <p class="ai-pair-fee" id="ai-pair-fee">{first.fee}</p>
+    <p class="ai-pair-production" id="ai-pair-production">{first.production}</p>
+    <p class="ai-stamp ai-pair-stamp" id="ai-pair-stamp">{first.stamp}</p>
+  </div>
+
+  <div class="ai-pair-cardi">
+    <p class="ai-pair-cardi-line">{cardi.line}</p>
+    <p class="ai-stamp ai-pair-stamp">{cardi.stamp}</p>
+  </div>
+
+</div>
+
+<script is:inline>
+(function () {
+  var root = document.querySelector('.ai-pair');
+  if (!root) return;
+  var store = document.getElementById('ai-pair-data');
+  if (!store) return;
+
+  var data = JSON.parse(store.textContent);
+  var byId = {};
+  data.pairs.forEach(function (p) { byId[p.id] = p; });
+
+  var buttons = root.querySelectorAll('.ai-pair-btn');
+  var fee = document.getElementById('ai-pair-fee');
+  var production = document.getElementById('ai-pair-production');
+  var stamp = document.getElementById('ai-pair-stamp');
+
+  function show(id) {
+    var p = byId[id];
+    if (!p) return;
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-pair') === id ? 'true' : 'false');
+    });
+    fee.textContent = p.fee;
+    production.textContent = p.production;
+    stamp.textContent = p.stamp;
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      show(b.getAttribute('data-pair'));
+    });
+  });
+})();
+</script>

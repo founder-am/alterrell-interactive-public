@@ -1,0 +1,24 @@
+{
+  "heading": "Same festival, two checks",
+  "defaultId": "bieber",
+  "pairs": [
+    {
+      "id": "bieber",
+      "name": "Justin Bieber",
+      "fee": "Reported fee: more than $10 million for two weekends",
+      "production": "Production: a stripped-back set, cost not disclosed",
+      "stamp": "Rolling Stone and IBTimes UK, 2026"
+    },
+    {
+      "id": "carpenter",
+      "name": "Sabrina Carpenter",
+      "fee": "Reported fee: about $8 million, not confirmed by Goldenvoice",
+      "production": "Production: cost not disclosed",
+      "stamp": "Billboard Brasil, 2026"
+    }
+  ],
+  "cardi": {
+    "line": "The one case in this piece where both numbers are public: Cardi B, Coachella 2018. She was paid $70,000 per weekend and says her stage cost about $300,000 per show.",
+    "stamp": "Cardi B, SiriusXM interview, 2018"
+  }
+}
